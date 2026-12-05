@@ -349,6 +349,9 @@ fn pattern(
 
 #[allow(dead_code)]
 static PATTERN_0: std::sync::LazyLock<Option<regex::Regex>> =
+    std::sync::LazyLock::new(|| regex::Regex::new(r"^alertrule_[0-9a-f]{32}$").ok());
+#[allow(dead_code)]
+static PATTERN_1: std::sync::LazyLock<Option<regex::Regex>> =
     std::sync::LazyLock::new(|| regex::Regex::new(r"^live_[A-Za-z0-9_-]{1,128}$").ok());
 
 /// Serves `api`, an implementation of every trait of the server, with its error handler: a route per operation.
@@ -2089,6 +2092,42 @@ pub mod agents_api {
                 "create_agent_session_events",
             )))
         }
+        /// `POST /agents/history_stores`: Create a history store
+        #[cfg(feature = "agents")]
+        fn create_history_store(
+            &self,
+            request: CreateHistoryStoreRequest,
+        ) -> impl std::future::Future<Output = Result<CreateHistoryStoreResponse, super::ServerError>>
+               + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "create_history_store",
+            )))
+        }
+        /// `POST /agents/memory_stores/{store_id}/notes`: Create a memory note
+        #[cfg(feature = "agents")]
+        fn create_memory_note(
+            &self,
+            request: CreateMemoryNoteRequest,
+        ) -> impl std::future::Future<Output = Result<CreateMemoryNoteResponse, super::ServerError>> + Send
+        {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "create_memory_note",
+            )))
+        }
+        /// `POST /agents/memory_stores`: Create a memory store
+        #[cfg(feature = "agents")]
+        fn create_memory_store(
+            &self,
+            request: CreateMemoryStoreRequest,
+        ) -> impl std::future::Future<Output = Result<CreateMemoryStoreResponse, super::ServerError>>
+               + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "create_memory_store",
+            )))
+        }
         /// `DELETE /agents/{agent_id}`: Delete an agent
         #[cfg(feature = "agents")]
         fn delete_agent(
@@ -2148,6 +2187,30 @@ pub mod agents_api {
             let _ = request;
             std::future::ready(Err(super::ServerError::not_implemented(
                 "delete_agent_session_artifact",
+            )))
+        }
+        /// `DELETE /agents/history_stores/{store_id}`: Delete a history store
+        #[cfg(feature = "agents")]
+        fn delete_history_store(
+            &self,
+            request: DeleteHistoryStoreRequest,
+        ) -> impl std::future::Future<Output = Result<DeleteHistoryStoreResponse, super::ServerError>>
+               + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "delete_history_store",
+            )))
+        }
+        /// `DELETE /agents/memory_stores/{store_id}/notes/{note_id}`: Delete a memory note
+        #[cfg(feature = "agents")]
+        fn delete_memory_note(
+            &self,
+            request: DeleteMemoryNoteRequest,
+        ) -> impl std::future::Future<Output = Result<DeleteMemoryNoteResponse, super::ServerError>> + Send
+        {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "delete_memory_note",
             )))
         }
         /// `GET /agents/automations/{automation_id}`: Get an automation
@@ -2392,6 +2455,55 @@ pub mod agents_api {
             let _ = request;
             std::future::ready(Err(super::ServerError::not_implemented("list_agents")))
         }
+        /// `GET /agents/history_stores/{store_id}/sessions`: List history store sessions
+        #[cfg(feature = "agents")]
+        fn list_history_store_sessions(
+            &self,
+            request: ListHistoryStoreSessionsRequest,
+        ) -> impl std::future::Future<
+            Output = Result<ListHistoryStoreSessionsResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "list_history_store_sessions",
+            )))
+        }
+        /// `GET /agents/history_stores`: List history stores
+        #[cfg(feature = "agents")]
+        fn list_history_stores(
+            &self,
+            request: ListHistoryStoresRequest,
+        ) -> impl std::future::Future<Output = Result<ListHistoryStoresResponse, super::ServerError>>
+               + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "list_history_stores",
+            )))
+        }
+        /// `GET /agents/memory_stores/{store_id}/notes`: List memory notes
+        #[cfg(feature = "agents")]
+        fn list_memory_notes(
+            &self,
+            request: ListMemoryNotesRequest,
+        ) -> impl std::future::Future<Output = Result<ListMemoryNotesResponse, super::ServerError>> + Send
+        {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "list_memory_notes",
+            )))
+        }
+        /// `GET /agents/memory_stores`: List memory stores
+        #[cfg(feature = "agents")]
+        fn list_memory_stores(
+            &self,
+            request: ListMemoryStoresRequest,
+        ) -> impl std::future::Future<Output = Result<ListMemoryStoresResponse, super::ServerError>> + Send
+        {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "list_memory_stores",
+            )))
+        }
         /// `POST /agents/automations/{automation_id}/pause`: Pause an automation
         #[cfg(feature = "agents")]
         fn pause_agent_automation(
@@ -2532,6 +2644,43 @@ pub mod agents_api {
                 "retrieve_agent_session_turn",
             )))
         }
+        /// `GET /agents/history_stores/{store_id}`: Retrieve a history store
+        #[cfg(feature = "agents")]
+        fn retrieve_history_store(
+            &self,
+            request: RetrieveHistoryStoreRequest,
+        ) -> impl std::future::Future<
+            Output = Result<RetrieveHistoryStoreResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "retrieve_history_store",
+            )))
+        }
+        /// `GET /agents/memory_stores/{store_id}/notes/{note_id}`: Retrieve a memory note
+        #[cfg(feature = "agents")]
+        fn retrieve_memory_note(
+            &self,
+            request: RetrieveMemoryNoteRequest,
+        ) -> impl std::future::Future<Output = Result<RetrieveMemoryNoteResponse, super::ServerError>>
+               + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "retrieve_memory_note",
+            )))
+        }
+        /// `GET /agents/memory_stores/{store_id}`: Retrieve a memory store
+        #[cfg(feature = "agents")]
+        fn retrieve_memory_store(
+            &self,
+            request: RetrieveMemoryStoreRequest,
+        ) -> impl std::future::Future<Output = Result<RetrieveMemoryStoreResponse, super::ServerError>>
+               + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "retrieve_memory_store",
+            )))
+        }
         /// `POST /agents/{agent_id}`: Update an agent
         #[cfg(feature = "agents")]
         fn update_agent(
@@ -2578,6 +2727,42 @@ pub mod agents_api {
             let _ = request;
             std::future::ready(Err(super::ServerError::not_implemented(
                 "update_agent_session",
+            )))
+        }
+        /// `POST /agents/history_stores/{store_id}`: Update a history store
+        #[cfg(feature = "agents")]
+        fn update_history_store(
+            &self,
+            request: UpdateHistoryStoreRequest,
+        ) -> impl std::future::Future<Output = Result<UpdateHistoryStoreResponse, super::ServerError>>
+               + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "update_history_store",
+            )))
+        }
+        /// `POST /agents/memory_stores/{store_id}/notes/{note_id}`: Update a memory note
+        #[cfg(feature = "agents")]
+        fn update_memory_note(
+            &self,
+            request: UpdateMemoryNoteRequest,
+        ) -> impl std::future::Future<Output = Result<UpdateMemoryNoteResponse, super::ServerError>> + Send
+        {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "update_memory_note",
+            )))
+        }
+        /// `POST /agents/memory_stores/{store_id}`: Update a memory store
+        #[cfg(feature = "agents")]
+        fn update_memory_store(
+            &self,
+            request: UpdateMemoryStoreRequest,
+        ) -> impl std::future::Future<Output = Result<UpdateMemoryStoreResponse, super::ServerError>>
+               + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "update_memory_store",
             )))
         }
     }
@@ -2629,6 +2814,21 @@ pub mod agents_api {
         );
         #[cfg(feature = "agents")]
         let router = router.route(
+            "/agents/history_stores",
+            axum::routing::post(handle_create_history_store::<I>),
+        );
+        #[cfg(feature = "agents")]
+        let router = router.route(
+            "/agents/memory_stores/{p0}/notes",
+            axum::routing::post(handle_create_memory_note::<I>),
+        );
+        #[cfg(feature = "agents")]
+        let router = router.route(
+            "/agents/memory_stores",
+            axum::routing::post(handle_create_memory_store::<I>),
+        );
+        #[cfg(feature = "agents")]
+        let router = router.route(
             "/agents/{p0}",
             axum::routing::delete(handle_delete_agent::<I>),
         );
@@ -2651,6 +2851,16 @@ pub mod agents_api {
         let router = router.route(
             "/agents/sessions/{p0}/artifacts/{p1}",
             axum::routing::delete(handle_delete_agent_session_artifact::<I>),
+        );
+        #[cfg(feature = "agents")]
+        let router = router.route(
+            "/agents/history_stores/{p0}",
+            axum::routing::delete(handle_delete_history_store::<I>),
+        );
+        #[cfg(feature = "agents")]
+        let router = router.route(
+            "/agents/memory_stores/{p0}/notes/{p1}",
+            axum::routing::delete(handle_delete_memory_note::<I>),
         );
         #[cfg(feature = "agents")]
         let router = router.route(
@@ -2746,6 +2956,26 @@ pub mod agents_api {
         let router = router.route("/agents", axum::routing::get(handle_list_agents::<I>));
         #[cfg(feature = "agents")]
         let router = router.route(
+            "/agents/history_stores/{p0}/sessions",
+            axum::routing::get(handle_list_history_store_sessions::<I>),
+        );
+        #[cfg(feature = "agents")]
+        let router = router.route(
+            "/agents/history_stores",
+            axum::routing::get(handle_list_history_stores::<I>),
+        );
+        #[cfg(feature = "agents")]
+        let router = router.route(
+            "/agents/memory_stores/{p0}/notes",
+            axum::routing::get(handle_list_memory_notes::<I>),
+        );
+        #[cfg(feature = "agents")]
+        let router = router.route(
+            "/agents/memory_stores",
+            axum::routing::get(handle_list_memory_stores::<I>),
+        );
+        #[cfg(feature = "agents")]
+        let router = router.route(
             "/agents/automations/{p0}/pause",
             axum::routing::post(handle_pause_agent_automation::<I>),
         );
@@ -2801,6 +3031,21 @@ pub mod agents_api {
         );
         #[cfg(feature = "agents")]
         let router = router.route(
+            "/agents/history_stores/{p0}",
+            axum::routing::get(handle_retrieve_history_store::<I>),
+        );
+        #[cfg(feature = "agents")]
+        let router = router.route(
+            "/agents/memory_stores/{p0}/notes/{p1}",
+            axum::routing::get(handle_retrieve_memory_note::<I>),
+        );
+        #[cfg(feature = "agents")]
+        let router = router.route(
+            "/agents/memory_stores/{p0}",
+            axum::routing::get(handle_retrieve_memory_store::<I>),
+        );
+        #[cfg(feature = "agents")]
+        let router = router.route(
             "/agents/{p0}",
             axum::routing::post(handle_update_agent::<I>),
         );
@@ -2818,6 +3063,21 @@ pub mod agents_api {
         let router = router.route(
             "/agents/sessions/{p0}",
             axum::routing::post(handle_update_agent_session::<I>),
+        );
+        #[cfg(feature = "agents")]
+        let router = router.route(
+            "/agents/history_stores/{p0}",
+            axum::routing::post(handle_update_history_store::<I>),
+        );
+        #[cfg(feature = "agents")]
+        let router = router.route(
+            "/agents/memory_stores/{p0}/notes/{p1}",
+            axum::routing::post(handle_update_memory_note::<I>),
+        );
+        #[cfg(feature = "agents")]
+        let router = router.route(
+            "/agents/memory_stores/{p0}",
+            axum::routing::post(handle_update_memory_store::<I>),
         );
         router
     }
@@ -2865,6 +3125,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -2892,6 +3154,9 @@ pub mod agents_api {
                 }
                 CreateAgentResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                CreateAgentResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 CreateAgentResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -2979,6 +3244,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -3006,6 +3273,9 @@ pub mod agents_api {
                 }
                 CreateAgentAutomationResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                CreateAgentAutomationResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 CreateAgentAutomationResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -3095,6 +3365,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -3122,6 +3394,9 @@ pub mod agents_api {
                 }
                 CreateAgentAutomationInvocationResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                CreateAgentAutomationInvocationResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 CreateAgentAutomationInvocationResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -3338,7 +3613,7 @@ pub mod agents_api {
     #[cfg(feature = "agents")]
     #[derive(Clone, Debug)]
     pub enum CreateAgentEnvironmentFileResponse {
-        /// `201`: The written live environment file.
+        /// `201`: The file accepted for this environment.
         Status201(models::EnvironmentFileResource),
         /// `400`: The request was invalid.
         Status400(models::ErrorResponse2),
@@ -3350,7 +3625,7 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
-        /// `429`: The Files API rate limit for your user has been exceeded.
+        /// `429`: The Files API rate limit for your user has been exceeded. This status also applies to the endpoint rate limit.
         Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
@@ -3485,6 +3760,8 @@ pub mod agents_api {
         Status403(models::ErrorResponse2),
         /// `404`: The requested environment definition was not found.
         Status404(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -3509,6 +3786,9 @@ pub mod agents_api {
                 }
                 CreateAgentEnvironmentTemplateResponse::Status404(body) => {
                     super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                CreateAgentEnvironmentTemplateResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 CreateAgentEnvironmentTemplateResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -3598,7 +3878,7 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
-        /// `429`: The Files API rate limit for your user has been exceeded.
+        /// `429`: The Files API rate limit for your user has been exceeded. This status also applies to the endpoint rate limit.
         Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
@@ -3732,6 +4012,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -3759,6 +4041,9 @@ pub mod agents_api {
                 }
                 CreateAgentSessionEventsResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                CreateAgentSessionEventsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 CreateAgentSessionEventsResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -3819,6 +4104,373 @@ pub mod agents_api {
         })
     }
 
+    /// The request of [`AgentsApi::create_history_store`] (`POST /agents/history_stores`).
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub struct CreateHistoryStoreRequest {
+        /// The request body
+        pub body: models::StoreParams,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "agents")]
+    impl crate::models::validation::Validate for CreateHistoryStoreRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::Validate::validate_into(
+                &self.body,
+                &path.field("body"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`AgentsApi::create_history_store`], one per status the spec declares.
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub enum CreateHistoryStoreResponse {
+        /// `200`: Success.
+        Status200(models::HistoryStoreResource),
+        /// `400`: The request was invalid.
+        Status400(models::ErrorResponse2),
+        /// `401`: Authentication or project context was missing.
+        Status401(models::ErrorResponse2),
+        /// `404`: The requested session or event was not found.
+        Status404(models::ErrorResponse2),
+        /// `409`: The request conflicted with the current session state.
+        Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
+        /// `500`: An internal error occurred.
+        Status500(models::ErrorResponse2),
+        /// `503`: The service is temporarily unavailable.
+        Status503(models::ErrorResponse2),
+    }
+
+    #[cfg(feature = "agents")]
+    impl axum::response::IntoResponse for CreateHistoryStoreResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                CreateHistoryStoreResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+                CreateHistoryStoreResponse::Status400(body) => {
+                    super::json_response(super::status(400), http::HeaderMap::new(), &body)
+                }
+                CreateHistoryStoreResponse::Status401(body) => {
+                    super::json_response(super::status(401), http::HeaderMap::new(), &body)
+                }
+                CreateHistoryStoreResponse::Status404(body) => {
+                    super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                CreateHistoryStoreResponse::Status409(body) => {
+                    super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                CreateHistoryStoreResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
+                }
+                CreateHistoryStoreResponse::Status500(body) => {
+                    super::json_response(super::status(500), http::HeaderMap::new(), &body)
+                }
+                CreateHistoryStoreResponse::Status503(body) => {
+                    super::json_response(super::status(503), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    pub(super) async fn handle_create_history_store<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        headers: http::HeaderMap,
+        body: axum::body::Bytes,
+    ) -> axum::response::Response
+    where
+        I: AgentsApi + super::ErrorHandler + 'static,
+    {
+        let request = match decode_create_history_store(body, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.create_history_store(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    fn decode_create_history_store(
+        body: axum::body::Bytes,
+        headers: http::HeaderMap,
+    ) -> Result<CreateHistoryStoreRequest, super::RequestError> {
+        Ok(CreateHistoryStoreRequest {
+            body: super::json_body(&body)?,
+            headers,
+        })
+    }
+
+    /// The request of [`AgentsApi::create_memory_note`] (`POST /agents/memory_stores/{store_id}/notes`).
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub struct CreateMemoryNoteRequest {
+        /// `store_id`, a path parameter
+        pub store_id: String,
+        /// The request body
+        pub body: models::CreateNoteParams,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "agents")]
+    impl crate::models::validation::Validate for CreateMemoryNoteRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::length(
+                &self.store_id,
+                Some(0),
+                Some(1048576),
+                &path.field("path").field("store_id"),
+                errors,
+            );
+            crate::models::validation::Validate::validate_into(
+                &self.body,
+                &path.field("body"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`AgentsApi::create_memory_note`], one per status the spec declares.
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub enum CreateMemoryNoteResponse {
+        /// `200`: Success.
+        Status200(models::MemoryNoteResource),
+        /// `400`: The request was invalid.
+        Status400(models::ErrorResponse2),
+        /// `401`: Authentication or project context was missing.
+        Status401(models::ErrorResponse2),
+        /// `404`: The requested session or event was not found.
+        Status404(models::ErrorResponse2),
+        /// `409`: The request conflicted with the current session state.
+        Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
+        /// `500`: An internal error occurred.
+        Status500(models::ErrorResponse2),
+        /// `503`: The service is temporarily unavailable.
+        Status503(models::ErrorResponse2),
+    }
+
+    #[cfg(feature = "agents")]
+    impl axum::response::IntoResponse for CreateMemoryNoteResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                CreateMemoryNoteResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+                CreateMemoryNoteResponse::Status400(body) => {
+                    super::json_response(super::status(400), http::HeaderMap::new(), &body)
+                }
+                CreateMemoryNoteResponse::Status401(body) => {
+                    super::json_response(super::status(401), http::HeaderMap::new(), &body)
+                }
+                CreateMemoryNoteResponse::Status404(body) => {
+                    super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                CreateMemoryNoteResponse::Status409(body) => {
+                    super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                CreateMemoryNoteResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
+                }
+                CreateMemoryNoteResponse::Status500(body) => {
+                    super::json_response(super::status(500), http::HeaderMap::new(), &body)
+                }
+                CreateMemoryNoteResponse::Status503(body) => {
+                    super::json_response(super::status(503), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    pub(super) async fn handle_create_memory_note<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        headers: http::HeaderMap,
+        body: axum::body::Bytes,
+    ) -> axum::response::Response
+    where
+        I: AgentsApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let request = match decode_create_memory_note(&path, body, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.create_memory_note(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    fn decode_create_memory_note(
+        path: &std::collections::HashMap<String, String>,
+        body: axum::body::Bytes,
+        headers: http::HeaderMap,
+    ) -> Result<CreateMemoryNoteRequest, super::RequestError> {
+        Ok(CreateMemoryNoteRequest {
+            store_id: super::path_value(path, "p0", "store_id", |v| Some(v.to_owned()))?,
+            body: super::json_body(&body)?,
+            headers,
+        })
+    }
+
+    /// The request of [`AgentsApi::create_memory_store`] (`POST /agents/memory_stores`).
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub struct CreateMemoryStoreRequest {
+        /// The request body
+        pub body: models::StoreParams,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "agents")]
+    impl crate::models::validation::Validate for CreateMemoryStoreRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::Validate::validate_into(
+                &self.body,
+                &path.field("body"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`AgentsApi::create_memory_store`], one per status the spec declares.
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub enum CreateMemoryStoreResponse {
+        /// `200`: Success.
+        Status200(models::MemoryStoreResource),
+        /// `400`: The request was invalid.
+        Status400(models::ErrorResponse2),
+        /// `401`: Authentication or project context was missing.
+        Status401(models::ErrorResponse2),
+        /// `404`: The requested session or event was not found.
+        Status404(models::ErrorResponse2),
+        /// `409`: The request conflicted with the current session state.
+        Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
+        /// `500`: An internal error occurred.
+        Status500(models::ErrorResponse2),
+        /// `503`: The service is temporarily unavailable.
+        Status503(models::ErrorResponse2),
+    }
+
+    #[cfg(feature = "agents")]
+    impl axum::response::IntoResponse for CreateMemoryStoreResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                CreateMemoryStoreResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+                CreateMemoryStoreResponse::Status400(body) => {
+                    super::json_response(super::status(400), http::HeaderMap::new(), &body)
+                }
+                CreateMemoryStoreResponse::Status401(body) => {
+                    super::json_response(super::status(401), http::HeaderMap::new(), &body)
+                }
+                CreateMemoryStoreResponse::Status404(body) => {
+                    super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                CreateMemoryStoreResponse::Status409(body) => {
+                    super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                CreateMemoryStoreResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
+                }
+                CreateMemoryStoreResponse::Status500(body) => {
+                    super::json_response(super::status(500), http::HeaderMap::new(), &body)
+                }
+                CreateMemoryStoreResponse::Status503(body) => {
+                    super::json_response(super::status(503), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    pub(super) async fn handle_create_memory_store<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        headers: http::HeaderMap,
+        body: axum::body::Bytes,
+    ) -> axum::response::Response
+    where
+        I: AgentsApi + super::ErrorHandler + 'static,
+    {
+        let request = match decode_create_memory_store(body, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.create_memory_store(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    fn decode_create_memory_store(
+        body: axum::body::Bytes,
+        headers: http::HeaderMap,
+    ) -> Result<CreateMemoryStoreRequest, super::RequestError> {
+        Ok(CreateMemoryStoreRequest {
+            body: super::json_body(&body)?,
+            headers,
+        })
+    }
+
     /// The request of [`AgentsApi::delete_agent`] (`DELETE /agents/{agent_id}`).
     #[cfg(feature = "agents")]
     #[derive(Clone, Debug)]
@@ -3864,6 +4516,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -3891,6 +4545,9 @@ pub mod agents_api {
                 }
                 DeleteAgentResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                DeleteAgentResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 DeleteAgentResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -3993,6 +4650,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -4020,6 +4679,9 @@ pub mod agents_api {
                 }
                 DeleteAgentAutomationResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                DeleteAgentAutomationResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 DeleteAgentAutomationResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -4122,6 +4784,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current environment state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -4149,6 +4813,9 @@ pub mod agents_api {
                 }
                 DeleteAgentEnvironmentTemplateResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                DeleteAgentEnvironmentTemplateResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 DeleteAgentEnvironmentTemplateResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -4256,6 +4923,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -4283,6 +4952,9 @@ pub mod agents_api {
                 }
                 DeleteAgentSessionResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                DeleteAgentSessionResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 DeleteAgentSessionResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -4394,6 +5066,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -4421,6 +5095,9 @@ pub mod agents_api {
                 }
                 DeleteAgentSessionArtifactResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                DeleteAgentSessionArtifactResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 DeleteAgentSessionArtifactResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -4479,6 +5156,290 @@ pub mod agents_api {
         })
     }
 
+    /// The request of [`AgentsApi::delete_history_store`] (`DELETE /agents/history_stores/{store_id}`).
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub struct DeleteHistoryStoreRequest {
+        /// `store_id`, a path parameter
+        pub store_id: String,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "agents")]
+    impl crate::models::validation::Validate for DeleteHistoryStoreRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::length(
+                &self.store_id,
+                Some(0),
+                Some(1048576),
+                &path.field("path").field("store_id"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`AgentsApi::delete_history_store`], one per status the spec declares.
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub enum DeleteHistoryStoreResponse {
+        /// `200`: Success.
+        Status200(models::DeletedHistoryStoreResource),
+        /// `400`: The request was invalid.
+        Status400(models::ErrorResponse2),
+        /// `401`: Authentication or project context was missing.
+        Status401(models::ErrorResponse2),
+        /// `404`: The requested session or event was not found.
+        Status404(models::ErrorResponse2),
+        /// `409`: The request conflicted with the current session state.
+        Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
+        /// `500`: An internal error occurred.
+        Status500(models::ErrorResponse2),
+        /// `503`: The service is temporarily unavailable.
+        Status503(models::ErrorResponse2),
+    }
+
+    #[cfg(feature = "agents")]
+    impl axum::response::IntoResponse for DeleteHistoryStoreResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                DeleteHistoryStoreResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+                DeleteHistoryStoreResponse::Status400(body) => {
+                    super::json_response(super::status(400), http::HeaderMap::new(), &body)
+                }
+                DeleteHistoryStoreResponse::Status401(body) => {
+                    super::json_response(super::status(401), http::HeaderMap::new(), &body)
+                }
+                DeleteHistoryStoreResponse::Status404(body) => {
+                    super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                DeleteHistoryStoreResponse::Status409(body) => {
+                    super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                DeleteHistoryStoreResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
+                }
+                DeleteHistoryStoreResponse::Status500(body) => {
+                    super::json_response(super::status(500), http::HeaderMap::new(), &body)
+                }
+                DeleteHistoryStoreResponse::Status503(body) => {
+                    super::json_response(super::status(503), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    pub(super) async fn handle_delete_history_store<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: AgentsApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let request = match decode_delete_history_store(&path, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.delete_history_store(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    fn decode_delete_history_store(
+        path: &std::collections::HashMap<String, String>,
+        headers: http::HeaderMap,
+    ) -> Result<DeleteHistoryStoreRequest, super::RequestError> {
+        Ok(DeleteHistoryStoreRequest {
+            store_id: super::path_value(path, "p0", "store_id", |v| Some(v.to_owned()))?,
+            headers,
+        })
+    }
+
+    /// The request of [`AgentsApi::delete_memory_note`] (`DELETE /agents/memory_stores/{store_id}/notes/{note_id}`).
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub struct DeleteMemoryNoteRequest {
+        /// `store_id`, a path parameter
+        pub store_id: String,
+        /// `note_id`, a path parameter
+        pub note_id: String,
+        /// `expected_revision`, a query parameter
+        pub expected_revision: i64,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "agents")]
+    impl crate::models::validation::Validate for DeleteMemoryNoteRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::length(
+                &self.store_id,
+                Some(0),
+                Some(1048576),
+                &path.field("path").field("store_id"),
+                errors,
+            );
+            crate::models::validation::length(
+                &self.note_id,
+                Some(0),
+                Some(1048576),
+                &path.field("path").field("note_id"),
+                errors,
+            );
+            crate::models::validation::minimum(
+                self.expected_revision,
+                0,
+                &path.field("query").field("expected_revision"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`AgentsApi::delete_memory_note`], one per status the spec declares.
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub enum DeleteMemoryNoteResponse {
+        /// `200`: Success.
+        Status200(models::DeletedMemoryResource),
+        /// `400`: The request was invalid.
+        Status400(models::ErrorResponse2),
+        /// `401`: Authentication or project context was missing.
+        Status401(models::ErrorResponse2),
+        /// `404`: The requested session or event was not found.
+        Status404(models::ErrorResponse2),
+        /// `409`: The request conflicted with the current session state.
+        Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
+        /// `500`: An internal error occurred.
+        Status500(models::ErrorResponse2),
+        /// `503`: The service is temporarily unavailable.
+        Status503(models::ErrorResponse2),
+    }
+
+    #[cfg(feature = "agents")]
+    impl axum::response::IntoResponse for DeleteMemoryNoteResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                DeleteMemoryNoteResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+                DeleteMemoryNoteResponse::Status400(body) => {
+                    super::json_response(super::status(400), http::HeaderMap::new(), &body)
+                }
+                DeleteMemoryNoteResponse::Status401(body) => {
+                    super::json_response(super::status(401), http::HeaderMap::new(), &body)
+                }
+                DeleteMemoryNoteResponse::Status404(body) => {
+                    super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                DeleteMemoryNoteResponse::Status409(body) => {
+                    super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                DeleteMemoryNoteResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
+                }
+                DeleteMemoryNoteResponse::Status500(body) => {
+                    super::json_response(super::status(500), http::HeaderMap::new(), &body)
+                }
+                DeleteMemoryNoteResponse::Status503(body) => {
+                    super::json_response(super::status(503), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    pub(super) async fn handle_delete_memory_note<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        axum::extract::RawQuery(query): axum::extract::RawQuery,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: AgentsApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let query = super::query_pairs(query.as_deref());
+        let request = match decode_delete_memory_note(&path, &query, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.delete_memory_note(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    fn decode_delete_memory_note(
+        path: &std::collections::HashMap<String, String>,
+        query: &[(String, String)],
+        headers: http::HeaderMap,
+    ) -> Result<DeleteMemoryNoteRequest, super::RequestError> {
+        Ok(DeleteMemoryNoteRequest {
+            store_id: super::path_value(path, "p0", "store_id", |v| Some(v.to_owned()))?,
+            note_id: super::path_value(path, "p1", "note_id", |v| Some(v.to_owned()))?,
+            expected_revision: super::required(
+                "query",
+                "expected_revision",
+                super::query_value(query, "expected_revision", |v| v.parse::<i64>().ok())?,
+            )?,
+            headers,
+        })
+    }
+
     /// The request of [`AgentsApi::get_agent_automation`] (`GET /agents/automations/{automation_id}`).
     #[cfg(feature = "agents")]
     #[derive(Clone, Debug)]
@@ -4524,6 +5485,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -4551,6 +5514,9 @@ pub mod agents_api {
                 }
                 GetAgentAutomationResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                GetAgentAutomationResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 GetAgentAutomationResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -4662,6 +5628,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -4689,6 +5657,9 @@ pub mod agents_api {
                 }
                 GetAgentAutomationInvocationResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                GetAgentAutomationInvocationResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 GetAgentAutomationInvocationResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -4821,6 +5792,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `501`: This operation is not implemented.
@@ -4850,6 +5823,9 @@ pub mod agents_api {
                 }
                 ListAgentAutomationInvocationsResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListAgentAutomationInvocationsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListAgentAutomationInvocationsResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -4997,6 +5973,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `501`: Automation listing is not implemented.
@@ -5026,6 +6004,9 @@ pub mod agents_api {
                 }
                 ListAgentAutomationsResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListAgentAutomationsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListAgentAutomationsResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -5167,6 +6148,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -5194,6 +6177,9 @@ pub mod agents_api {
                 }
                 ListAgentEnvironmentFilesResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListAgentEnvironmentFilesResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListAgentEnvironmentFilesResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -5328,6 +6314,8 @@ pub mod agents_api {
         Status403(models::ErrorResponse2),
         /// `404`: The requested environment definition was not found.
         Status404(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -5352,6 +6340,9 @@ pub mod agents_api {
                 }
                 ListAgentEnvironmentTemplatesResponse::Status404(body) => {
                     super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                ListAgentEnvironmentTemplatesResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListAgentEnvironmentTemplatesResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -5471,6 +6462,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current environment state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded a rate or capacity limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -5498,6 +6491,9 @@ pub mod agents_api {
                 }
                 ListAgentEnvironmentsResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListAgentEnvironmentsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListAgentEnvironmentsResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -5641,6 +6637,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -5668,6 +6666,9 @@ pub mod agents_api {
                 }
                 ListAgentSessionArtifactsResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListAgentSessionArtifactsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListAgentSessionArtifactsResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -5784,6 +6785,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -5814,6 +6817,9 @@ pub mod agents_api {
                 }
                 ListAgentSessionEventsResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListAgentSessionEventsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListAgentSessionEventsResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -5951,6 +6957,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -5978,6 +6986,9 @@ pub mod agents_api {
                 }
                 ListAgentSessionItemsResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListAgentSessionItemsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListAgentSessionItemsResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -6129,6 +7140,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -6156,6 +7169,9 @@ pub mod agents_api {
                 }
                 ListAgentSessionSubagentItemsResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListAgentSessionSubagentItemsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListAgentSessionSubagentItemsResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -6317,6 +7333,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -6344,6 +7362,9 @@ pub mod agents_api {
                 }
                 ListAgentSessionSubagentTurnItemsResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListAgentSessionSubagentTurnItemsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListAgentSessionSubagentTurnItemsResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -6497,6 +7518,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -6524,6 +7547,9 @@ pub mod agents_api {
                 }
                 ListAgentSessionSubagentTurnsResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListAgentSessionSubagentTurnsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListAgentSessionSubagentTurnsResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -6667,6 +7693,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -6694,6 +7722,9 @@ pub mod agents_api {
                 }
                 ListAgentSessionSubagentsResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListAgentSessionSubagentsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListAgentSessionSubagentsResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -6836,6 +7867,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -6863,6 +7896,9 @@ pub mod agents_api {
                 }
                 ListAgentSessionTracesResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListAgentSessionTracesResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListAgentSessionTracesResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -7014,6 +8050,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -7041,6 +8079,9 @@ pub mod agents_api {
                 }
                 ListAgentSessionTurnItemsResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListAgentSessionTurnItemsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListAgentSessionTurnItemsResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -7184,6 +8225,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -7211,6 +8254,9 @@ pub mod agents_api {
                 }
                 ListAgentSessionTurnsResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListAgentSessionTurnsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListAgentSessionTurnsResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -7357,6 +8403,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -7384,6 +8432,9 @@ pub mod agents_api {
                 }
                 ListAgentSessionsResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListAgentSessionsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListAgentSessionsResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -7503,6 +8554,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -7530,6 +8583,9 @@ pub mod agents_api {
                 }
                 ListAgentsResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListAgentsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListAgentsResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -7582,6 +8638,600 @@ pub mod agents_api {
         })
     }
 
+    /// The request of [`AgentsApi::list_history_store_sessions`] (`GET /agents/history_stores/{store_id}/sessions`).
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub struct ListHistoryStoreSessionsRequest {
+        /// `store_id`, a path parameter
+        pub store_id: String,
+        /// `limit`, a query parameter: Defaults to `20`.
+        pub limit: Option<i64>,
+        /// `page`, a query parameter: Pass the next cursor from the previous page, even if that page was empty.
+        pub page: Option<String>,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "agents")]
+    impl crate::models::validation::Validate for ListHistoryStoreSessionsRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::length(
+                &self.store_id,
+                Some(0),
+                Some(1048576),
+                &path.field("path").field("store_id"),
+                errors,
+            );
+            if let Some(value0) = &self.limit {
+                crate::models::validation::minimum(
+                    *value0,
+                    1,
+                    &path.field("query").field("limit"),
+                    errors,
+                );
+                crate::models::validation::maximum(
+                    *value0,
+                    100,
+                    &path.field("query").field("limit"),
+                    errors,
+                );
+            }
+            if let Some(value0) = &self.page {
+                crate::models::validation::length(
+                    value0,
+                    Some(0),
+                    Some(1048576),
+                    &path.field("query").field("page"),
+                    errors,
+                );
+            }
+        }
+    }
+
+    /// The responses of [`AgentsApi::list_history_store_sessions`], one per status the spec declares.
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub enum ListHistoryStoreSessionsResponse {
+        /// `200`: Success.
+        Status200(models::HistoryStoreSessionList),
+        /// `400`: The request was invalid.
+        Status400(models::ErrorResponse2),
+        /// `401`: Authentication or project context was missing.
+        Status401(models::ErrorResponse2),
+        /// `404`: The requested session or event was not found.
+        Status404(models::ErrorResponse2),
+        /// `409`: The request conflicted with the current session state.
+        Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
+        /// `500`: An internal error occurred.
+        Status500(models::ErrorResponse2),
+        /// `503`: The service is temporarily unavailable.
+        Status503(models::ErrorResponse2),
+    }
+
+    #[cfg(feature = "agents")]
+    impl axum::response::IntoResponse for ListHistoryStoreSessionsResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                ListHistoryStoreSessionsResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+                ListHistoryStoreSessionsResponse::Status400(body) => {
+                    super::json_response(super::status(400), http::HeaderMap::new(), &body)
+                }
+                ListHistoryStoreSessionsResponse::Status401(body) => {
+                    super::json_response(super::status(401), http::HeaderMap::new(), &body)
+                }
+                ListHistoryStoreSessionsResponse::Status404(body) => {
+                    super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                ListHistoryStoreSessionsResponse::Status409(body) => {
+                    super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListHistoryStoreSessionsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
+                }
+                ListHistoryStoreSessionsResponse::Status500(body) => {
+                    super::json_response(super::status(500), http::HeaderMap::new(), &body)
+                }
+                ListHistoryStoreSessionsResponse::Status503(body) => {
+                    super::json_response(super::status(503), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    pub(super) async fn handle_list_history_store_sessions<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        axum::extract::RawQuery(query): axum::extract::RawQuery,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: AgentsApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let query = super::query_pairs(query.as_deref());
+        let request = match decode_list_history_store_sessions(&path, &query, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.list_history_store_sessions(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    fn decode_list_history_store_sessions(
+        path: &std::collections::HashMap<String, String>,
+        query: &[(String, String)],
+        headers: http::HeaderMap,
+    ) -> Result<ListHistoryStoreSessionsRequest, super::RequestError> {
+        Ok(ListHistoryStoreSessionsRequest {
+            store_id: super::path_value(path, "p0", "store_id", |v| Some(v.to_owned()))?,
+            limit: super::query_value(query, "limit", |v| v.parse::<i64>().ok())?,
+            page: super::query_value(query, "page", |v| Some(v.to_owned()))?,
+            headers,
+        })
+    }
+
+    /// The request of [`AgentsApi::list_history_stores`] (`GET /agents/history_stores`).
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub struct ListHistoryStoresRequest {
+        /// `limit`, a query parameter: Defaults to `20`.
+        pub limit: Option<i64>,
+        /// `page`, a query parameter: Pass the next cursor from the previous page, even if that page was empty.
+        pub page: Option<String>,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "agents")]
+    impl crate::models::validation::Validate for ListHistoryStoresRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            if let Some(value0) = &self.limit {
+                crate::models::validation::minimum(
+                    *value0,
+                    1,
+                    &path.field("query").field("limit"),
+                    errors,
+                );
+                crate::models::validation::maximum(
+                    *value0,
+                    100,
+                    &path.field("query").field("limit"),
+                    errors,
+                );
+            }
+            if let Some(value0) = &self.page {
+                crate::models::validation::length(
+                    value0,
+                    Some(0),
+                    Some(1048576),
+                    &path.field("query").field("page"),
+                    errors,
+                );
+            }
+        }
+    }
+
+    /// The responses of [`AgentsApi::list_history_stores`], one per status the spec declares.
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub enum ListHistoryStoresResponse {
+        /// `200`: Success.
+        Status200(models::HistoryStoreList),
+        /// `400`: The request was invalid.
+        Status400(models::ErrorResponse2),
+        /// `401`: Authentication or project context was missing.
+        Status401(models::ErrorResponse2),
+        /// `404`: The requested session or event was not found.
+        Status404(models::ErrorResponse2),
+        /// `409`: The request conflicted with the current session state.
+        Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
+        /// `500`: An internal error occurred.
+        Status500(models::ErrorResponse2),
+        /// `503`: The service is temporarily unavailable.
+        Status503(models::ErrorResponse2),
+    }
+
+    #[cfg(feature = "agents")]
+    impl axum::response::IntoResponse for ListHistoryStoresResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                ListHistoryStoresResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+                ListHistoryStoresResponse::Status400(body) => {
+                    super::json_response(super::status(400), http::HeaderMap::new(), &body)
+                }
+                ListHistoryStoresResponse::Status401(body) => {
+                    super::json_response(super::status(401), http::HeaderMap::new(), &body)
+                }
+                ListHistoryStoresResponse::Status404(body) => {
+                    super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                ListHistoryStoresResponse::Status409(body) => {
+                    super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListHistoryStoresResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
+                }
+                ListHistoryStoresResponse::Status500(body) => {
+                    super::json_response(super::status(500), http::HeaderMap::new(), &body)
+                }
+                ListHistoryStoresResponse::Status503(body) => {
+                    super::json_response(super::status(503), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    pub(super) async fn handle_list_history_stores<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        axum::extract::RawQuery(query): axum::extract::RawQuery,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: AgentsApi + super::ErrorHandler + 'static,
+    {
+        let query = super::query_pairs(query.as_deref());
+        let request = match decode_list_history_stores(&query, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.list_history_stores(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    fn decode_list_history_stores(
+        query: &[(String, String)],
+        headers: http::HeaderMap,
+    ) -> Result<ListHistoryStoresRequest, super::RequestError> {
+        Ok(ListHistoryStoresRequest {
+            limit: super::query_value(query, "limit", |v| v.parse::<i64>().ok())?,
+            page: super::query_value(query, "page", |v| Some(v.to_owned()))?,
+            headers,
+        })
+    }
+
+    /// The request of [`AgentsApi::list_memory_notes`] (`GET /agents/memory_stores/{store_id}/notes`).
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub struct ListMemoryNotesRequest {
+        /// `store_id`, a path parameter
+        pub store_id: String,
+        /// `limit`, a query parameter: Defaults to `20`.
+        pub limit: Option<i64>,
+        /// `after`, a query parameter
+        pub after: Option<String>,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "agents")]
+    impl crate::models::validation::Validate for ListMemoryNotesRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::length(
+                &self.store_id,
+                Some(0),
+                Some(1048576),
+                &path.field("path").field("store_id"),
+                errors,
+            );
+            if let Some(value0) = &self.limit {
+                crate::models::validation::minimum(
+                    *value0,
+                    1,
+                    &path.field("query").field("limit"),
+                    errors,
+                );
+                crate::models::validation::maximum(
+                    *value0,
+                    100,
+                    &path.field("query").field("limit"),
+                    errors,
+                );
+            }
+            if let Some(value0) = &self.after {
+                crate::models::validation::length(
+                    value0,
+                    Some(0),
+                    Some(1048576),
+                    &path.field("query").field("after"),
+                    errors,
+                );
+            }
+        }
+    }
+
+    /// The responses of [`AgentsApi::list_memory_notes`], one per status the spec declares.
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub enum ListMemoryNotesResponse {
+        /// `200`: Success.
+        Status200(models::MemoryNoteList),
+        /// `400`: The request was invalid.
+        Status400(models::ErrorResponse2),
+        /// `401`: Authentication or project context was missing.
+        Status401(models::ErrorResponse2),
+        /// `404`: The requested session or event was not found.
+        Status404(models::ErrorResponse2),
+        /// `409`: The request conflicted with the current session state.
+        Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
+        /// `500`: An internal error occurred.
+        Status500(models::ErrorResponse2),
+        /// `503`: The service is temporarily unavailable.
+        Status503(models::ErrorResponse2),
+    }
+
+    #[cfg(feature = "agents")]
+    impl axum::response::IntoResponse for ListMemoryNotesResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                ListMemoryNotesResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+                ListMemoryNotesResponse::Status400(body) => {
+                    super::json_response(super::status(400), http::HeaderMap::new(), &body)
+                }
+                ListMemoryNotesResponse::Status401(body) => {
+                    super::json_response(super::status(401), http::HeaderMap::new(), &body)
+                }
+                ListMemoryNotesResponse::Status404(body) => {
+                    super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                ListMemoryNotesResponse::Status409(body) => {
+                    super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListMemoryNotesResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
+                }
+                ListMemoryNotesResponse::Status500(body) => {
+                    super::json_response(super::status(500), http::HeaderMap::new(), &body)
+                }
+                ListMemoryNotesResponse::Status503(body) => {
+                    super::json_response(super::status(503), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    pub(super) async fn handle_list_memory_notes<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        axum::extract::RawQuery(query): axum::extract::RawQuery,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: AgentsApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let query = super::query_pairs(query.as_deref());
+        let request = match decode_list_memory_notes(&path, &query, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.list_memory_notes(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    fn decode_list_memory_notes(
+        path: &std::collections::HashMap<String, String>,
+        query: &[(String, String)],
+        headers: http::HeaderMap,
+    ) -> Result<ListMemoryNotesRequest, super::RequestError> {
+        Ok(ListMemoryNotesRequest {
+            store_id: super::path_value(path, "p0", "store_id", |v| Some(v.to_owned()))?,
+            limit: super::query_value(query, "limit", |v| v.parse::<i64>().ok())?,
+            after: super::query_value(query, "after", |v| Some(v.to_owned()))?,
+            headers,
+        })
+    }
+
+    /// The request of [`AgentsApi::list_memory_stores`] (`GET /agents/memory_stores`).
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub struct ListMemoryStoresRequest {
+        /// `limit`, a query parameter: Defaults to `20`.
+        pub limit: Option<i64>,
+        /// `page`, a query parameter: Pass the next cursor from the previous page, even if that page was empty.
+        pub page: Option<String>,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "agents")]
+    impl crate::models::validation::Validate for ListMemoryStoresRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            if let Some(value0) = &self.limit {
+                crate::models::validation::minimum(
+                    *value0,
+                    1,
+                    &path.field("query").field("limit"),
+                    errors,
+                );
+                crate::models::validation::maximum(
+                    *value0,
+                    100,
+                    &path.field("query").field("limit"),
+                    errors,
+                );
+            }
+            if let Some(value0) = &self.page {
+                crate::models::validation::length(
+                    value0,
+                    Some(0),
+                    Some(1048576),
+                    &path.field("query").field("page"),
+                    errors,
+                );
+            }
+        }
+    }
+
+    /// The responses of [`AgentsApi::list_memory_stores`], one per status the spec declares.
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub enum ListMemoryStoresResponse {
+        /// `200`: Success.
+        Status200(models::MemoryStoreList),
+        /// `400`: The request was invalid.
+        Status400(models::ErrorResponse2),
+        /// `401`: Authentication or project context was missing.
+        Status401(models::ErrorResponse2),
+        /// `404`: The requested session or event was not found.
+        Status404(models::ErrorResponse2),
+        /// `409`: The request conflicted with the current session state.
+        Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
+        /// `500`: An internal error occurred.
+        Status500(models::ErrorResponse2),
+        /// `503`: The service is temporarily unavailable.
+        Status503(models::ErrorResponse2),
+    }
+
+    #[cfg(feature = "agents")]
+    impl axum::response::IntoResponse for ListMemoryStoresResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                ListMemoryStoresResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+                ListMemoryStoresResponse::Status400(body) => {
+                    super::json_response(super::status(400), http::HeaderMap::new(), &body)
+                }
+                ListMemoryStoresResponse::Status401(body) => {
+                    super::json_response(super::status(401), http::HeaderMap::new(), &body)
+                }
+                ListMemoryStoresResponse::Status404(body) => {
+                    super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                ListMemoryStoresResponse::Status409(body) => {
+                    super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListMemoryStoresResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
+                }
+                ListMemoryStoresResponse::Status500(body) => {
+                    super::json_response(super::status(500), http::HeaderMap::new(), &body)
+                }
+                ListMemoryStoresResponse::Status503(body) => {
+                    super::json_response(super::status(503), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    pub(super) async fn handle_list_memory_stores<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        axum::extract::RawQuery(query): axum::extract::RawQuery,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: AgentsApi + super::ErrorHandler + 'static,
+    {
+        let query = super::query_pairs(query.as_deref());
+        let request = match decode_list_memory_stores(&query, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.list_memory_stores(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    fn decode_list_memory_stores(
+        query: &[(String, String)],
+        headers: http::HeaderMap,
+    ) -> Result<ListMemoryStoresRequest, super::RequestError> {
+        Ok(ListMemoryStoresRequest {
+            limit: super::query_value(query, "limit", |v| v.parse::<i64>().ok())?,
+            page: super::query_value(query, "page", |v| Some(v.to_owned()))?,
+            headers,
+        })
+    }
+
     /// The request of [`AgentsApi::pause_agent_automation`] (`POST /agents/automations/{automation_id}/pause`).
     #[cfg(feature = "agents")]
     #[derive(Clone, Debug)]
@@ -7627,6 +9277,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -7654,6 +9306,9 @@ pub mod agents_api {
                 }
                 PauseAgentAutomationResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                PauseAgentAutomationResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 PauseAgentAutomationResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -7756,6 +9411,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -7783,6 +9440,9 @@ pub mod agents_api {
                 }
                 ResumeAgentAutomationResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ResumeAgentAutomationResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ResumeAgentAutomationResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -7885,6 +9545,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -7912,6 +9574,9 @@ pub mod agents_api {
                 }
                 RetrieveAgentResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                RetrieveAgentResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 RetrieveAgentResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -8014,6 +9679,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -8041,6 +9708,9 @@ pub mod agents_api {
                 }
                 RetrieveAgentEnvironmentResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                RetrieveAgentEnvironmentResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 RetrieveAgentEnvironmentResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -8143,6 +9813,8 @@ pub mod agents_api {
         Status403(models::ErrorResponse2),
         /// `404`: The requested environment definition was not found.
         Status404(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -8167,6 +9839,9 @@ pub mod agents_api {
                 }
                 RetrieveAgentEnvironmentTemplateResponse::Status404(body) => {
                     super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                RetrieveAgentEnvironmentTemplateResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 RetrieveAgentEnvironmentTemplateResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -8274,6 +9949,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -8301,6 +9978,9 @@ pub mod agents_api {
                 }
                 RetrieveAgentSessionResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                RetrieveAgentSessionResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 RetrieveAgentSessionResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -8412,6 +10092,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -8439,6 +10121,9 @@ pub mod agents_api {
                 }
                 RetrieveAgentSessionArtifactResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                RetrieveAgentSessionArtifactResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 RetrieveAgentSessionArtifactResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -8551,6 +10236,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -8583,6 +10270,9 @@ pub mod agents_api {
                 }
                 RetrieveAgentSessionArtifactContentResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                RetrieveAgentSessionArtifactContentResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 RetrieveAgentSessionArtifactContentResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -8695,6 +10385,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -8722,6 +10414,9 @@ pub mod agents_api {
                 }
                 RetrieveAgentSessionSubagentResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                RetrieveAgentSessionSubagentResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 RetrieveAgentSessionSubagentResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -8843,6 +10538,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -8870,6 +10567,9 @@ pub mod agents_api {
                 }
                 RetrieveAgentSessionSubagentTurnResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                RetrieveAgentSessionSubagentTurnResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 RetrieveAgentSessionSubagentTurnResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -8983,6 +10683,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -9010,6 +10712,9 @@ pub mod agents_api {
                 }
                 RetrieveAgentSessionTurnResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                RetrieveAgentSessionTurnResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 RetrieveAgentSessionTurnResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -9068,6 +10773,403 @@ pub mod agents_api {
         })
     }
 
+    /// The request of [`AgentsApi::retrieve_history_store`] (`GET /agents/history_stores/{store_id}`).
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub struct RetrieveHistoryStoreRequest {
+        /// `store_id`, a path parameter
+        pub store_id: String,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "agents")]
+    impl crate::models::validation::Validate for RetrieveHistoryStoreRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::length(
+                &self.store_id,
+                Some(0),
+                Some(1048576),
+                &path.field("path").field("store_id"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`AgentsApi::retrieve_history_store`], one per status the spec declares.
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub enum RetrieveHistoryStoreResponse {
+        /// `200`: Success.
+        Status200(models::HistoryStoreResource),
+        /// `400`: The request was invalid.
+        Status400(models::ErrorResponse2),
+        /// `401`: Authentication or project context was missing.
+        Status401(models::ErrorResponse2),
+        /// `404`: The requested session or event was not found.
+        Status404(models::ErrorResponse2),
+        /// `409`: The request conflicted with the current session state.
+        Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
+        /// `500`: An internal error occurred.
+        Status500(models::ErrorResponse2),
+        /// `503`: The service is temporarily unavailable.
+        Status503(models::ErrorResponse2),
+    }
+
+    #[cfg(feature = "agents")]
+    impl axum::response::IntoResponse for RetrieveHistoryStoreResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                RetrieveHistoryStoreResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+                RetrieveHistoryStoreResponse::Status400(body) => {
+                    super::json_response(super::status(400), http::HeaderMap::new(), &body)
+                }
+                RetrieveHistoryStoreResponse::Status401(body) => {
+                    super::json_response(super::status(401), http::HeaderMap::new(), &body)
+                }
+                RetrieveHistoryStoreResponse::Status404(body) => {
+                    super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                RetrieveHistoryStoreResponse::Status409(body) => {
+                    super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                RetrieveHistoryStoreResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
+                }
+                RetrieveHistoryStoreResponse::Status500(body) => {
+                    super::json_response(super::status(500), http::HeaderMap::new(), &body)
+                }
+                RetrieveHistoryStoreResponse::Status503(body) => {
+                    super::json_response(super::status(503), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    pub(super) async fn handle_retrieve_history_store<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: AgentsApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let request = match decode_retrieve_history_store(&path, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.retrieve_history_store(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    fn decode_retrieve_history_store(
+        path: &std::collections::HashMap<String, String>,
+        headers: http::HeaderMap,
+    ) -> Result<RetrieveHistoryStoreRequest, super::RequestError> {
+        Ok(RetrieveHistoryStoreRequest {
+            store_id: super::path_value(path, "p0", "store_id", |v| Some(v.to_owned()))?,
+            headers,
+        })
+    }
+
+    /// The request of [`AgentsApi::retrieve_memory_note`] (`GET /agents/memory_stores/{store_id}/notes/{note_id}`).
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub struct RetrieveMemoryNoteRequest {
+        /// `store_id`, a path parameter
+        pub store_id: String,
+        /// `note_id`, a path parameter
+        pub note_id: String,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "agents")]
+    impl crate::models::validation::Validate for RetrieveMemoryNoteRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::length(
+                &self.store_id,
+                Some(0),
+                Some(1048576),
+                &path.field("path").field("store_id"),
+                errors,
+            );
+            crate::models::validation::length(
+                &self.note_id,
+                Some(0),
+                Some(1048576),
+                &path.field("path").field("note_id"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`AgentsApi::retrieve_memory_note`], one per status the spec declares.
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub enum RetrieveMemoryNoteResponse {
+        /// `200`: Success.
+        Status200(models::MemoryNoteResource),
+        /// `400`: The request was invalid.
+        Status400(models::ErrorResponse2),
+        /// `401`: Authentication or project context was missing.
+        Status401(models::ErrorResponse2),
+        /// `404`: The requested session or event was not found.
+        Status404(models::ErrorResponse2),
+        /// `409`: The request conflicted with the current session state.
+        Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
+        /// `500`: An internal error occurred.
+        Status500(models::ErrorResponse2),
+        /// `503`: The service is temporarily unavailable.
+        Status503(models::ErrorResponse2),
+    }
+
+    #[cfg(feature = "agents")]
+    impl axum::response::IntoResponse for RetrieveMemoryNoteResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                RetrieveMemoryNoteResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+                RetrieveMemoryNoteResponse::Status400(body) => {
+                    super::json_response(super::status(400), http::HeaderMap::new(), &body)
+                }
+                RetrieveMemoryNoteResponse::Status401(body) => {
+                    super::json_response(super::status(401), http::HeaderMap::new(), &body)
+                }
+                RetrieveMemoryNoteResponse::Status404(body) => {
+                    super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                RetrieveMemoryNoteResponse::Status409(body) => {
+                    super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                RetrieveMemoryNoteResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
+                }
+                RetrieveMemoryNoteResponse::Status500(body) => {
+                    super::json_response(super::status(500), http::HeaderMap::new(), &body)
+                }
+                RetrieveMemoryNoteResponse::Status503(body) => {
+                    super::json_response(super::status(503), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    pub(super) async fn handle_retrieve_memory_note<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: AgentsApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let request = match decode_retrieve_memory_note(&path, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.retrieve_memory_note(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    fn decode_retrieve_memory_note(
+        path: &std::collections::HashMap<String, String>,
+        headers: http::HeaderMap,
+    ) -> Result<RetrieveMemoryNoteRequest, super::RequestError> {
+        Ok(RetrieveMemoryNoteRequest {
+            store_id: super::path_value(path, "p0", "store_id", |v| Some(v.to_owned()))?,
+            note_id: super::path_value(path, "p1", "note_id", |v| Some(v.to_owned()))?,
+            headers,
+        })
+    }
+
+    /// The request of [`AgentsApi::retrieve_memory_store`] (`GET /agents/memory_stores/{store_id}`).
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub struct RetrieveMemoryStoreRequest {
+        /// `store_id`, a path parameter
+        pub store_id: String,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "agents")]
+    impl crate::models::validation::Validate for RetrieveMemoryStoreRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::length(
+                &self.store_id,
+                Some(0),
+                Some(1048576),
+                &path.field("path").field("store_id"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`AgentsApi::retrieve_memory_store`], one per status the spec declares.
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub enum RetrieveMemoryStoreResponse {
+        /// `200`: Success.
+        Status200(models::MemoryStoreResource),
+        /// `400`: The request was invalid.
+        Status400(models::ErrorResponse2),
+        /// `401`: Authentication or project context was missing.
+        Status401(models::ErrorResponse2),
+        /// `404`: The requested session or event was not found.
+        Status404(models::ErrorResponse2),
+        /// `409`: The request conflicted with the current session state.
+        Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
+        /// `500`: An internal error occurred.
+        Status500(models::ErrorResponse2),
+        /// `503`: The service is temporarily unavailable.
+        Status503(models::ErrorResponse2),
+    }
+
+    #[cfg(feature = "agents")]
+    impl axum::response::IntoResponse for RetrieveMemoryStoreResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                RetrieveMemoryStoreResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+                RetrieveMemoryStoreResponse::Status400(body) => {
+                    super::json_response(super::status(400), http::HeaderMap::new(), &body)
+                }
+                RetrieveMemoryStoreResponse::Status401(body) => {
+                    super::json_response(super::status(401), http::HeaderMap::new(), &body)
+                }
+                RetrieveMemoryStoreResponse::Status404(body) => {
+                    super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                RetrieveMemoryStoreResponse::Status409(body) => {
+                    super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                RetrieveMemoryStoreResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
+                }
+                RetrieveMemoryStoreResponse::Status500(body) => {
+                    super::json_response(super::status(500), http::HeaderMap::new(), &body)
+                }
+                RetrieveMemoryStoreResponse::Status503(body) => {
+                    super::json_response(super::status(503), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    pub(super) async fn handle_retrieve_memory_store<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: AgentsApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let request = match decode_retrieve_memory_store(&path, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.retrieve_memory_store(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    fn decode_retrieve_memory_store(
+        path: &std::collections::HashMap<String, String>,
+        headers: http::HeaderMap,
+    ) -> Result<RetrieveMemoryStoreRequest, super::RequestError> {
+        Ok(RetrieveMemoryStoreRequest {
+            store_id: super::path_value(path, "p0", "store_id", |v| Some(v.to_owned()))?,
+            headers,
+        })
+    }
+
     /// The request of [`AgentsApi::update_agent`] (`POST /agents/{agent_id}`).
     #[cfg(feature = "agents")]
     #[derive(Clone, Debug)]
@@ -9120,6 +11222,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -9147,6 +11251,9 @@ pub mod agents_api {
                 }
                 UpdateAgentResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                UpdateAgentResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 UpdateAgentResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -9259,6 +11366,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -9286,6 +11395,9 @@ pub mod agents_api {
                 }
                 UpdateAgentAutomationResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                UpdateAgentAutomationResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 UpdateAgentAutomationResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -9398,6 +11510,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current environment state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -9425,6 +11539,9 @@ pub mod agents_api {
                 }
                 UpdateAgentEnvironmentTemplateResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                UpdateAgentEnvironmentTemplateResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 UpdateAgentEnvironmentTemplateResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -9542,6 +11659,8 @@ pub mod agents_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current session state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -9569,6 +11688,9 @@ pub mod agents_api {
                 }
                 UpdateAgentSessionResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                UpdateAgentSessionResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 UpdateAgentSessionResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -9625,6 +11747,433 @@ pub mod agents_api {
         Ok(UpdateAgentSessionRequest {
             session_id: super::path_value(path, "p0", "session_id", |v| Some(v.to_owned()))?,
             body: super::optional_json_body(&body)?,
+            headers,
+        })
+    }
+
+    /// The request of [`AgentsApi::update_history_store`] (`POST /agents/history_stores/{store_id}`).
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub struct UpdateHistoryStoreRequest {
+        /// `store_id`, a path parameter
+        pub store_id: String,
+        /// The request body
+        pub body: models::StoreParams,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "agents")]
+    impl crate::models::validation::Validate for UpdateHistoryStoreRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::length(
+                &self.store_id,
+                Some(0),
+                Some(1048576),
+                &path.field("path").field("store_id"),
+                errors,
+            );
+            crate::models::validation::Validate::validate_into(
+                &self.body,
+                &path.field("body"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`AgentsApi::update_history_store`], one per status the spec declares.
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub enum UpdateHistoryStoreResponse {
+        /// `200`: Success.
+        Status200(models::HistoryStoreResource),
+        /// `400`: The request was invalid.
+        Status400(models::ErrorResponse2),
+        /// `401`: Authentication or project context was missing.
+        Status401(models::ErrorResponse2),
+        /// `404`: The requested session or event was not found.
+        Status404(models::ErrorResponse2),
+        /// `409`: The request conflicted with the current session state.
+        Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
+        /// `500`: An internal error occurred.
+        Status500(models::ErrorResponse2),
+        /// `503`: The service is temporarily unavailable.
+        Status503(models::ErrorResponse2),
+    }
+
+    #[cfg(feature = "agents")]
+    impl axum::response::IntoResponse for UpdateHistoryStoreResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                UpdateHistoryStoreResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+                UpdateHistoryStoreResponse::Status400(body) => {
+                    super::json_response(super::status(400), http::HeaderMap::new(), &body)
+                }
+                UpdateHistoryStoreResponse::Status401(body) => {
+                    super::json_response(super::status(401), http::HeaderMap::new(), &body)
+                }
+                UpdateHistoryStoreResponse::Status404(body) => {
+                    super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                UpdateHistoryStoreResponse::Status409(body) => {
+                    super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                UpdateHistoryStoreResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
+                }
+                UpdateHistoryStoreResponse::Status500(body) => {
+                    super::json_response(super::status(500), http::HeaderMap::new(), &body)
+                }
+                UpdateHistoryStoreResponse::Status503(body) => {
+                    super::json_response(super::status(503), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    pub(super) async fn handle_update_history_store<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        headers: http::HeaderMap,
+        body: axum::body::Bytes,
+    ) -> axum::response::Response
+    where
+        I: AgentsApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let request = match decode_update_history_store(&path, body, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.update_history_store(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    fn decode_update_history_store(
+        path: &std::collections::HashMap<String, String>,
+        body: axum::body::Bytes,
+        headers: http::HeaderMap,
+    ) -> Result<UpdateHistoryStoreRequest, super::RequestError> {
+        Ok(UpdateHistoryStoreRequest {
+            store_id: super::path_value(path, "p0", "store_id", |v| Some(v.to_owned()))?,
+            body: super::json_body(&body)?,
+            headers,
+        })
+    }
+
+    /// The request of [`AgentsApi::update_memory_note`] (`POST /agents/memory_stores/{store_id}/notes/{note_id}`).
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub struct UpdateMemoryNoteRequest {
+        /// `store_id`, a path parameter
+        pub store_id: String,
+        /// `note_id`, a path parameter
+        pub note_id: String,
+        /// The request body
+        pub body: models::UpdateNoteParams,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "agents")]
+    impl crate::models::validation::Validate for UpdateMemoryNoteRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::length(
+                &self.store_id,
+                Some(0),
+                Some(1048576),
+                &path.field("path").field("store_id"),
+                errors,
+            );
+            crate::models::validation::length(
+                &self.note_id,
+                Some(0),
+                Some(1048576),
+                &path.field("path").field("note_id"),
+                errors,
+            );
+            crate::models::validation::Validate::validate_into(
+                &self.body,
+                &path.field("body"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`AgentsApi::update_memory_note`], one per status the spec declares.
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub enum UpdateMemoryNoteResponse {
+        /// `200`: Success.
+        Status200(models::MemoryNoteResource),
+        /// `400`: The request was invalid.
+        Status400(models::ErrorResponse2),
+        /// `401`: Authentication or project context was missing.
+        Status401(models::ErrorResponse2),
+        /// `404`: The requested session or event was not found.
+        Status404(models::ErrorResponse2),
+        /// `409`: The request conflicted with the current session state.
+        Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
+        /// `500`: An internal error occurred.
+        Status500(models::ErrorResponse2),
+        /// `503`: The service is temporarily unavailable.
+        Status503(models::ErrorResponse2),
+    }
+
+    #[cfg(feature = "agents")]
+    impl axum::response::IntoResponse for UpdateMemoryNoteResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                UpdateMemoryNoteResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+                UpdateMemoryNoteResponse::Status400(body) => {
+                    super::json_response(super::status(400), http::HeaderMap::new(), &body)
+                }
+                UpdateMemoryNoteResponse::Status401(body) => {
+                    super::json_response(super::status(401), http::HeaderMap::new(), &body)
+                }
+                UpdateMemoryNoteResponse::Status404(body) => {
+                    super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                UpdateMemoryNoteResponse::Status409(body) => {
+                    super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                UpdateMemoryNoteResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
+                }
+                UpdateMemoryNoteResponse::Status500(body) => {
+                    super::json_response(super::status(500), http::HeaderMap::new(), &body)
+                }
+                UpdateMemoryNoteResponse::Status503(body) => {
+                    super::json_response(super::status(503), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    pub(super) async fn handle_update_memory_note<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        headers: http::HeaderMap,
+        body: axum::body::Bytes,
+    ) -> axum::response::Response
+    where
+        I: AgentsApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let request = match decode_update_memory_note(&path, body, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.update_memory_note(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    fn decode_update_memory_note(
+        path: &std::collections::HashMap<String, String>,
+        body: axum::body::Bytes,
+        headers: http::HeaderMap,
+    ) -> Result<UpdateMemoryNoteRequest, super::RequestError> {
+        Ok(UpdateMemoryNoteRequest {
+            store_id: super::path_value(path, "p0", "store_id", |v| Some(v.to_owned()))?,
+            note_id: super::path_value(path, "p1", "note_id", |v| Some(v.to_owned()))?,
+            body: super::json_body(&body)?,
+            headers,
+        })
+    }
+
+    /// The request of [`AgentsApi::update_memory_store`] (`POST /agents/memory_stores/{store_id}`).
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub struct UpdateMemoryStoreRequest {
+        /// `store_id`, a path parameter
+        pub store_id: String,
+        /// The request body
+        pub body: models::StoreParams,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "agents")]
+    impl crate::models::validation::Validate for UpdateMemoryStoreRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::length(
+                &self.store_id,
+                Some(0),
+                Some(1048576),
+                &path.field("path").field("store_id"),
+                errors,
+            );
+            crate::models::validation::Validate::validate_into(
+                &self.body,
+                &path.field("body"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`AgentsApi::update_memory_store`], one per status the spec declares.
+    #[cfg(feature = "agents")]
+    #[derive(Clone, Debug)]
+    pub enum UpdateMemoryStoreResponse {
+        /// `200`: Success.
+        Status200(models::MemoryStoreResource),
+        /// `400`: The request was invalid.
+        Status400(models::ErrorResponse2),
+        /// `401`: Authentication or project context was missing.
+        Status401(models::ErrorResponse2),
+        /// `404`: The requested session or event was not found.
+        Status404(models::ErrorResponse2),
+        /// `409`: The request conflicted with the current session state.
+        Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
+        /// `500`: An internal error occurred.
+        Status500(models::ErrorResponse2),
+        /// `503`: The service is temporarily unavailable.
+        Status503(models::ErrorResponse2),
+    }
+
+    #[cfg(feature = "agents")]
+    impl axum::response::IntoResponse for UpdateMemoryStoreResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                UpdateMemoryStoreResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+                UpdateMemoryStoreResponse::Status400(body) => {
+                    super::json_response(super::status(400), http::HeaderMap::new(), &body)
+                }
+                UpdateMemoryStoreResponse::Status401(body) => {
+                    super::json_response(super::status(401), http::HeaderMap::new(), &body)
+                }
+                UpdateMemoryStoreResponse::Status404(body) => {
+                    super::json_response(super::status(404), http::HeaderMap::new(), &body)
+                }
+                UpdateMemoryStoreResponse::Status409(body) => {
+                    super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                UpdateMemoryStoreResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
+                }
+                UpdateMemoryStoreResponse::Status500(body) => {
+                    super::json_response(super::status(500), http::HeaderMap::new(), &body)
+                }
+                UpdateMemoryStoreResponse::Status503(body) => {
+                    super::json_response(super::status(503), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    pub(super) async fn handle_update_memory_store<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        headers: http::HeaderMap,
+        body: axum::body::Bytes,
+    ) -> axum::response::Response
+    where
+        I: AgentsApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let request = match decode_update_memory_store(&path, body, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.update_memory_store(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "agents")]
+    fn decode_update_memory_store(
+        path: &std::collections::HashMap<String, String>,
+        body: axum::body::Bytes,
+        headers: http::HeaderMap,
+    ) -> Result<UpdateMemoryStoreRequest, super::RequestError> {
+        Ok(UpdateMemoryStoreRequest {
+            store_id: super::path_value(path, "p0", "store_id", |v| Some(v.to_owned()))?,
+            body: super::json_body(&body)?,
             headers,
         })
     }
@@ -18038,6 +20587,19 @@ pub mod default_api {
                 "create_webhook_endpoint",
             )))
         }
+        /// `POST /organization/health/alert_rules`: Create a health alert rule
+        #[cfg(feature = "administration")]
+        fn createahealthalertrule(
+            &self,
+            request: CreateahealthalertruleRequest,
+        ) -> impl std::future::Future<
+            Output = Result<CreateahealthalertruleResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "createahealthalertrule",
+            )))
+        }
         /// `POST /organization/projects/{project_id}/service_accounts/{service_account_id}/api_keys`: Create an API key for a service account
         #[cfg(feature = "administration")]
         fn createan_ap_ikeyforaserviceaccount(
@@ -18062,6 +20624,19 @@ pub mod default_api {
             let _ = request;
             std::future::ready(Err(super::ServerError::not_implemented(
                 "createanexternalstorageconfiguration",
+            )))
+        }
+        /// `POST /organization/projects/{project_id}/health/alert_rules`: Create a project health alert rule
+        #[cfg(feature = "administration")]
+        fn createaprojecthealthalertrule(
+            &self,
+            request: CreateaprojecthealthalertruleRequest,
+        ) -> impl std::future::Future<
+            Output = Result<CreateaprojecthealthalertruleResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "createaprojecthealthalertrule",
             )))
         }
         /// `POST /content_provenance_checks`: Create content provenance check
@@ -18153,6 +20728,19 @@ pub mod default_api {
                 "delete_webhook_endpoint",
             )))
         }
+        /// `DELETE /organization/health/alert_rules/{alert_rule_id}`: Delete a health alert rule
+        #[cfg(feature = "administration")]
+        fn deleteahealthalertrule(
+            &self,
+            request: DeleteahealthalertruleRequest,
+        ) -> impl std::future::Future<
+            Output = Result<DeleteahealthalertruleResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "deleteahealthalertrule",
+            )))
+        }
         /// `DELETE /organization/external_keys/{external_key_id}`: Delete an external key config for the user's organization
         #[cfg(feature = "administration")]
         fn deleteanexternalkeyconfigfortheuser_quote_sorganization(
@@ -18182,6 +20770,19 @@ pub mod default_api {
                 "deleteanexternalstorageconfiguration",
             )))
         }
+        /// `DELETE /organization/projects/{project_id}/health/alert_rules/{alert_rule_id}`: Delete a project health alert rule
+        #[cfg(feature = "administration")]
+        fn deleteaprojecthealthalertrule(
+            &self,
+            request: DeleteaprojecthealthalertruleRequest,
+        ) -> impl std::future::Future<
+            Output = Result<DeleteaprojecthealthalertruleResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "deleteaprojecthealthalertrule",
+            )))
+        }
         /// `DELETE /organization/spend_limit`: Delete organization spend limit
         #[cfg(feature = "administration")]
         fn deleteorganizationspendlimit(
@@ -18206,6 +20807,19 @@ pub mod default_api {
             let _ = request;
             std::future::ready(Err(super::ServerError::not_implemented(
                 "deleteprojectspendlimit",
+            )))
+        }
+        /// `GET /organization`: Get organization
+        #[cfg(feature = "administration")]
+        fn get_organization_profile(
+            &self,
+            request: GetOrganizationProfileRequest,
+        ) -> impl std::future::Future<
+            Output = Result<GetOrganizationProfileResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "get_organization_profile",
             )))
         }
         /// `GET /chatkit/threads/{thread_id}`: Retrieve a ChatKit thread
@@ -18397,6 +21011,32 @@ pub mod default_api {
                 "listexternalstorageconfigurations",
             )))
         }
+        /// `GET /organization/health/alert_rules`: List health alert rules
+        #[cfg(feature = "administration")]
+        fn listhealthalertrules(
+            &self,
+            request: ListhealthalertrulesRequest,
+        ) -> impl std::future::Future<
+            Output = Result<ListhealthalertrulesResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "listhealthalertrules",
+            )))
+        }
+        /// `GET /organization/projects/{project_id}/health/alert_rules`: List project health alert rules
+        #[cfg(feature = "administration")]
+        fn listprojecthealthalertrules(
+            &self,
+            request: ListprojecthealthalertrulesRequest,
+        ) -> impl std::future::Future<
+            Output = Result<ListprojecthealthalertrulesResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "listprojecthealthalertrules",
+            )))
+        }
         /// `GET /organization/external_keys`: List the external key configs registered on the user's organization
         #[cfg(feature = "administration")]
         fn listtheexternalkeyconfigsregisteredontheuser_quote_sorganization(
@@ -18506,6 +21146,32 @@ pub mod default_api {
                 "retrieve_webhook_endpoint",
             )))
         }
+        /// `GET /organization/health/alerts/{alert_id}`: Retrieve a health alert
+        #[cfg(feature = "administration")]
+        fn retrieveahealthalert(
+            &self,
+            request: RetrieveahealthalertRequest,
+        ) -> impl std::future::Future<
+            Output = Result<RetrieveahealthalertResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "retrieveahealthalert",
+            )))
+        }
+        /// `GET /organization/health/alert_rules/{alert_rule_id}`: Retrieve a health alert rule
+        #[cfg(feature = "administration")]
+        fn retrieveahealthalertrule(
+            &self,
+            request: RetrieveahealthalertruleRequest,
+        ) -> impl std::future::Future<
+            Output = Result<RetrieveahealthalertruleResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "retrieveahealthalertrule",
+            )))
+        }
         /// `GET /organization/external_keys/{external_key_id}`: Retrieve an external key registration
         #[cfg(feature = "administration")]
         fn retrieveanexternalkeyregistration(
@@ -18517,6 +21183,58 @@ pub mod default_api {
             let _ = request;
             std::future::ready(Err(super::ServerError::not_implemented(
                 "retrieveanexternalkeyregistration",
+            )))
+        }
+        /// `GET /organization/projects/{project_id}/health/alerts/{alert_id}`: Retrieve a project health alert
+        #[cfg(feature = "administration")]
+        fn retrieveaprojecthealthalert(
+            &self,
+            request: RetrieveaprojecthealthalertRequest,
+        ) -> impl std::future::Future<
+            Output = Result<RetrieveaprojecthealthalertResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "retrieveaprojecthealthalert",
+            )))
+        }
+        /// `GET /organization/projects/{project_id}/health/alert_rules/{alert_rule_id}`: Retrieve a project health alert rule
+        #[cfg(feature = "administration")]
+        fn retrieveaprojecthealthalertrule(
+            &self,
+            request: RetrieveaprojecthealthalertruleRequest,
+        ) -> impl std::future::Future<
+            Output = Result<RetrieveaprojecthealthalertruleResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "retrieveaprojecthealthalertrule",
+            )))
+        }
+        /// `GET /organization/api_key_settings`: Retrieve organization API key settings
+        #[cfg(feature = "administration")]
+        fn retrieveorganization_ap_ikeysettings(
+            &self,
+            request: RetrieveorganizationApIkeysettingsRequest,
+        ) -> impl std::future::Future<
+            Output = Result<RetrieveorganizationApIkeysettingsResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "retrieveorganization_ap_ikeysettings",
+            )))
+        }
+        /// `GET /organization/service_tier_settings`: Retrieve organization service tier settings
+        #[cfg(feature = "administration")]
+        fn retrieveorganizationservicetiersettings(
+            &self,
+            request: RetrieveorganizationservicetiersettingsRequest,
+        ) -> impl std::future::Future<
+            Output = Result<RetrieveorganizationservicetiersettingsResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "retrieveorganizationservicetiersettings",
             )))
         }
         /// `GET /organization/projects/{project_id}/service_tier_settings`: Retrieve project service tier settings
@@ -18555,6 +21273,19 @@ pub mod default_api {
             let _ = request;
             std::future::ready(Err(super::ServerError::not_implemented(
                 "test_webhook_endpoint",
+            )))
+        }
+        /// `POST /organization`: Update organization
+        #[cfg(feature = "administration")]
+        fn update_organization_profile(
+            &self,
+            request: UpdateOrganizationProfileRequest,
+        ) -> impl std::future::Future<
+            Output = Result<UpdateOrganizationProfileResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "update_organization_profile",
             )))
         }
         /// `POST /organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules/{workload_identity_federation_rule_id}`: Update Platform workload identity federation rule
@@ -18597,6 +21328,58 @@ pub mod default_api {
             let _ = request;
             std::future::ready(Err(super::ServerError::not_implemented(
                 "update_webhook_endpoint",
+            )))
+        }
+        /// `POST /organization/health/alert_rules/{alert_rule_id}`: Update a health alert rule
+        #[cfg(feature = "administration")]
+        fn updateahealthalertrule(
+            &self,
+            request: UpdateahealthalertruleRequest,
+        ) -> impl std::future::Future<
+            Output = Result<UpdateahealthalertruleResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "updateahealthalertrule",
+            )))
+        }
+        /// `POST /organization/projects/{project_id}/health/alert_rules/{alert_rule_id}`: Update a project health alert rule
+        #[cfg(feature = "administration")]
+        fn updateaprojecthealthalertrule(
+            &self,
+            request: UpdateaprojecthealthalertruleRequest,
+        ) -> impl std::future::Future<
+            Output = Result<UpdateaprojecthealthalertruleResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "updateaprojecthealthalertrule",
+            )))
+        }
+        /// `POST /organization/api_key_settings`: Update organization API key settings
+        #[cfg(feature = "administration")]
+        fn updateorganization_ap_ikeysettings(
+            &self,
+            request: UpdateorganizationApIkeysettingsRequest,
+        ) -> impl std::future::Future<
+            Output = Result<UpdateorganizationApIkeysettingsResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "updateorganization_ap_ikeysettings",
+            )))
+        }
+        /// `POST /organization/service_tier_settings`: Update organization service tier settings
+        #[cfg(feature = "administration")]
+        fn updateorganizationservicetiersettings(
+            &self,
+            request: UpdateorganizationservicetiersettingsRequest,
+        ) -> impl std::future::Future<
+            Output = Result<UpdateorganizationservicetiersettingsResponse, super::ServerError>,
+        > + Send {
+            let _ = request;
+            std::future::ready(Err(super::ServerError::not_implemented(
+                "updateorganizationservicetiersettings",
             )))
         }
         /// `POST /organization/spend_limit`: Update organization spend limit
@@ -18739,6 +21522,11 @@ pub mod default_api {
         );
         #[cfg(feature = "administration")]
         let router = router.route(
+            "/organization/health/alert_rules",
+            axum::routing::post(handle_createahealthalertrule::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
             "/organization/projects/{p0}/service_accounts/{p1}/api_keys",
             axum::routing::post(handle_createan_ap_ikeyforaserviceaccount::<I>),
         );
@@ -18746,6 +21534,11 @@ pub mod default_api {
         let router = router.route(
             "/organization/external_storage",
             axum::routing::post(handle_createanexternalstorageconfiguration::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
+            "/organization/projects/{p0}/health/alert_rules",
+            axum::routing::post(handle_createaprojecthealthalertrule::<I>),
         );
         #[cfg(feature = "content-provenance-checks")]
         let router = router.route(
@@ -18784,6 +21577,11 @@ pub mod default_api {
         );
         #[cfg(feature = "administration")]
         let router = router.route(
+            "/organization/health/alert_rules/{p0}",
+            axum::routing::delete(handle_deleteahealthalertrule::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
             "/organization/external_keys/{p0}",
             axum::routing::delete(
                 handle_deleteanexternalkeyconfigfortheuser_quote_sorganization::<I>,
@@ -18796,6 +21594,11 @@ pub mod default_api {
         );
         #[cfg(feature = "administration")]
         let router = router.route(
+            "/organization/projects/{p0}/health/alert_rules/{p1}",
+            axum::routing::delete(handle_deleteaprojecthealthalertrule::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
             "/organization/spend_limit",
             axum::routing::delete(handle_deleteorganizationspendlimit::<I>),
         );
@@ -18803,6 +21606,11 @@ pub mod default_api {
         let router = router.route(
             "/organization/projects/{p0}/spend_limit",
             axum::routing::delete(handle_deleteprojectspendlimit::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
+            "/organization",
+            axum::routing::get(handle_get_organization_profile::<I>),
         );
         #[cfg(feature = "chatkit")]
         let router = router.route(
@@ -18881,6 +21689,16 @@ pub mod default_api {
         );
         #[cfg(feature = "administration")]
         let router = router.route(
+            "/organization/health/alert_rules",
+            axum::routing::get(handle_listhealthalertrules::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
+            "/organization/projects/{p0}/health/alert_rules",
+            axum::routing::get(handle_listprojecthealthalertrules::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
             "/organization/external_keys",
             axum::routing::get(
                 handle_listtheexternalkeyconfigsregisteredontheuser_quote_sorganization::<I>,
@@ -18923,8 +21741,38 @@ pub mod default_api {
         );
         #[cfg(feature = "administration")]
         let router = router.route(
+            "/organization/health/alerts/{p0}",
+            axum::routing::get(handle_retrieveahealthalert::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
+            "/organization/health/alert_rules/{p0}",
+            axum::routing::get(handle_retrieveahealthalertrule::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
             "/organization/external_keys/{p0}",
             axum::routing::get(handle_retrieveanexternalkeyregistration::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
+            "/organization/projects/{p0}/health/alerts/{p1}",
+            axum::routing::get(handle_retrieveaprojecthealthalert::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
+            "/organization/projects/{p0}/health/alert_rules/{p1}",
+            axum::routing::get(handle_retrieveaprojecthealthalertrule::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
+            "/organization/api_key_settings",
+            axum::routing::get(handle_retrieveorganization_ap_ikeysettings::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
+            "/organization/service_tier_settings",
+            axum::routing::get(handle_retrieveorganizationservicetiersettings::<I>),
         );
         #[cfg(feature = "administration")]
         let router = router.route(
@@ -18943,6 +21791,11 @@ pub mod default_api {
         );
         #[cfg(feature = "administration")]
         let router = router.route(
+            "/organization",
+            axum::routing::post(handle_update_organization_profile::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
             "/organization/workload_identity_providers/{p0}/federation_rules/{p1}",
             axum::routing::post(handle_update_platformworkloadidentityfederationrule::<I>),
         );
@@ -18955,6 +21808,26 @@ pub mod default_api {
         let router = router.route(
             "/webhook_endpoints/{p0}",
             axum::routing::post(handle_update_webhook_endpoint::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
+            "/organization/health/alert_rules/{p0}",
+            axum::routing::post(handle_updateahealthalertrule::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
+            "/organization/projects/{p0}/health/alert_rules/{p1}",
+            axum::routing::post(handle_updateaprojecthealthalertrule::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
+            "/organization/api_key_settings",
+            axum::routing::post(handle_updateorganization_ap_ikeysettings::<I>),
+        );
+        #[cfg(feature = "administration")]
+        let router = router.route(
+            "/organization/service_tier_settings",
+            axum::routing::post(handle_updateorganizationservicetiersettings::<I>),
         );
         #[cfg(feature = "administration")]
         let router = router.route(
@@ -20106,6 +22979,85 @@ pub mod default_api {
         })
     }
 
+    /// The request of [`DefaultApi::createahealthalertrule`] (`POST /organization/health/alert_rules`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct CreateahealthalertruleRequest {
+        /// The request body
+        pub body: Option<models::CreateHealthAlertRuleBody>,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "administration")]
+    impl crate::models::validation::Validate for CreateahealthalertruleRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::Validate::validate_into(
+                &self.body,
+                &path.field("body"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`DefaultApi::createahealthalertrule`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum CreateahealthalertruleResponse {
+        /// `200`: Success
+        Status200(models::HealthAlertRuleResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for CreateahealthalertruleResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                CreateahealthalertruleResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_createahealthalertrule<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        headers: http::HeaderMap,
+        body: axum::body::Bytes,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let request = match decode_createahealthalertrule(body, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.createahealthalertrule(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_createahealthalertrule(
+        body: axum::body::Bytes,
+        headers: http::HeaderMap,
+    ) -> Result<CreateahealthalertruleRequest, super::RequestError> {
+        Ok(CreateahealthalertruleRequest {
+            body: super::optional_json_body(&body)?,
+            headers,
+        })
+    }
+
     /// The request of [`DefaultApi::createan_ap_ikeyforaserviceaccount`] (`POST /organization/projects/{project_id}/service_accounts/{service_account_id}/api_keys`).
     #[cfg(feature = "administration")]
     #[derive(Clone, Debug)]
@@ -20238,12 +23190,29 @@ pub mod default_api {
         pub headers: http::HeaderMap,
     }
 
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "administration")]
+    impl crate::models::validation::Validate for CreateanexternalstorageconfigurationRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::Validate::validate_into(
+                &self.body,
+                &path.field("body"),
+                errors,
+            );
+        }
+    }
+
     /// The responses of [`DefaultApi::createanexternalstorageconfiguration`], one per status the spec declares.
     #[cfg(feature = "administration")]
     #[derive(Clone, Debug)]
     pub enum CreateanexternalstorageconfigurationResponse {
         /// `200`: Success
-        Status200(models::ExternalStorageResponse),
+        Status200(models::ExternalStorageCreateResource),
         /// `400`: The external storage request is invalid or the organization or project does not support it.
         Status400(models::ErrorResponse),
         /// `403`: The caller does not have permission to perform this operation.
@@ -20290,6 +23259,9 @@ pub mod default_api {
             Ok(request) => request,
             Err(error) => return api.invalid_request(error),
         };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
         match api.createanexternalstorageconfiguration(request).await {
             Ok(response) => axum::response::IntoResponse::into_response(response),
             Err(error) => api.server_error(error),
@@ -20303,6 +23275,110 @@ pub mod default_api {
     ) -> Result<CreateanexternalstorageconfigurationRequest, super::RequestError> {
         Ok(CreateanexternalstorageconfigurationRequest {
             body: super::json_body(&body)?,
+            headers,
+        })
+    }
+
+    /// The request of [`DefaultApi::createaprojecthealthalertrule`] (`POST /organization/projects/{project_id}/health/alert_rules`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct CreateaprojecthealthalertruleRequest {
+        /// `project_id`, a path parameter
+        pub project_id: String,
+        /// The request body
+        pub body: Option<models::CreateHealthAlertRuleBody>,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "administration")]
+    impl crate::models::validation::Validate for CreateaprojecthealthalertruleRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::length(
+                &self.project_id,
+                Some(1),
+                Some(128),
+                &path.field("path").field("project_id"),
+                errors,
+            );
+            crate::models::validation::Validate::validate_into(
+                &self.body,
+                &path.field("body"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`DefaultApi::createaprojecthealthalertrule`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum CreateaprojecthealthalertruleResponse {
+        /// `200`: Success
+        Status200(models::HealthAlertRuleResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for CreateaprojecthealthalertruleResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                CreateaprojecthealthalertruleResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_createaprojecthealthalertrule<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        headers: http::HeaderMap,
+        body: axum::body::Bytes,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let request = match decode_createaprojecthealthalertrule(&path, body, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.createaprojecthealthalertrule(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_createaprojecthealthalertrule(
+        path: &std::collections::HashMap<String, String>,
+        body: axum::body::Bytes,
+        headers: http::HeaderMap,
+    ) -> Result<CreateaprojecthealthalertruleRequest, super::RequestError> {
+        Ok(CreateaprojecthealthalertruleRequest {
+            project_id: super::path_value(path, "p0", "project_id", |v| Some(v.to_owned()))?,
+            body: super::optional_json_body(&body)?,
             headers,
         })
     }
@@ -20981,6 +24057,116 @@ pub mod default_api {
         })
     }
 
+    /// The request of [`DefaultApi::deleteahealthalertrule`] (`DELETE /organization/health/alert_rules/{alert_rule_id}`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct DeleteahealthalertruleRequest {
+        /// `alert_rule_id`, a path parameter
+        pub alert_rule_id: String,
+        /// `expected_version`, a query parameter
+        pub expected_version: i64,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "administration")]
+    impl crate::models::validation::Validate for DeleteahealthalertruleRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            super::pattern(
+                &self.alert_rule_id,
+                &super::PATTERN_0,
+                r"^alertrule_[0-9a-f]{32}$",
+                &path.field("path").field("alert_rule_id"),
+                errors,
+            );
+            crate::models::validation::minimum(
+                self.expected_version,
+                1,
+                &path.field("query").field("expected_version"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`DefaultApi::deleteahealthalertrule`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum DeleteahealthalertruleResponse {
+        /// `200`: Success
+        Status200(models::DeletedHealthAlertRuleResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for DeleteahealthalertruleResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                DeleteahealthalertruleResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_deleteahealthalertrule<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        axum::extract::RawQuery(query): axum::extract::RawQuery,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let query = super::query_pairs(query.as_deref());
+        let request = match decode_deleteahealthalertrule(&path, &query, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.deleteahealthalertrule(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_deleteahealthalertrule(
+        path: &std::collections::HashMap<String, String>,
+        query: &[(String, String)],
+        headers: http::HeaderMap,
+    ) -> Result<DeleteahealthalertruleRequest, super::RequestError> {
+        Ok(DeleteahealthalertruleRequest {
+            alert_rule_id: super::path_value(path, "p0", "alert_rule_id", |v| Some(v.to_owned()))?,
+            expected_version: super::required(
+                "query",
+                "expected_version",
+                super::query_value(query, "expected_version", |v| v.parse::<i64>().ok())?,
+            )?,
+            headers,
+        })
+    }
+
     /// The request of [`DefaultApi::deleteanexternalkeyconfigfortheuser_quote_sorganization`] (`DELETE /organization/external_keys/{external_key_id}`).
     #[cfg(feature = "administration")]
     #[derive(Clone, Debug)]
@@ -21153,6 +24339,126 @@ pub mod default_api {
         })
     }
 
+    /// The request of [`DefaultApi::deleteaprojecthealthalertrule`] (`DELETE /organization/projects/{project_id}/health/alert_rules/{alert_rule_id}`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct DeleteaprojecthealthalertruleRequest {
+        /// `alert_rule_id`, a path parameter
+        pub alert_rule_id: String,
+        /// `project_id`, a path parameter
+        pub project_id: String,
+        /// `expected_version`, a query parameter
+        pub expected_version: i64,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "administration")]
+    impl crate::models::validation::Validate for DeleteaprojecthealthalertruleRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            super::pattern(
+                &self.alert_rule_id,
+                &super::PATTERN_0,
+                r"^alertrule_[0-9a-f]{32}$",
+                &path.field("path").field("alert_rule_id"),
+                errors,
+            );
+            crate::models::validation::length(
+                &self.project_id,
+                Some(1),
+                Some(128),
+                &path.field("path").field("project_id"),
+                errors,
+            );
+            crate::models::validation::minimum(
+                self.expected_version,
+                1,
+                &path.field("query").field("expected_version"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`DefaultApi::deleteaprojecthealthalertrule`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum DeleteaprojecthealthalertruleResponse {
+        /// `200`: Success
+        Status200(models::DeletedHealthAlertRuleResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for DeleteaprojecthealthalertruleResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                DeleteaprojecthealthalertruleResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_deleteaprojecthealthalertrule<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        axum::extract::RawQuery(query): axum::extract::RawQuery,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let query = super::query_pairs(query.as_deref());
+        let request = match decode_deleteaprojecthealthalertrule(&path, &query, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.deleteaprojecthealthalertrule(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_deleteaprojecthealthalertrule(
+        path: &std::collections::HashMap<String, String>,
+        query: &[(String, String)],
+        headers: http::HeaderMap,
+    ) -> Result<DeleteaprojecthealthalertruleRequest, super::RequestError> {
+        Ok(DeleteaprojecthealthalertruleRequest {
+            alert_rule_id: super::path_value(path, "p1", "alert_rule_id", |v| Some(v.to_owned()))?,
+            project_id: super::path_value(path, "p0", "project_id", |v| Some(v.to_owned()))?,
+            expected_version: super::required(
+                "query",
+                "expected_version",
+                super::query_value(query, "expected_version", |v| v.parse::<i64>().ok())?,
+            )?,
+            headers,
+        })
+    }
+
     /// The request of [`DefaultApi::deleteorganizationspendlimit`] (`DELETE /organization/spend_limit`).
     #[cfg(feature = "administration")]
     #[derive(Clone, Debug)]
@@ -21300,6 +24606,58 @@ pub mod default_api {
             project_id: super::path_value(path, "p0", "project_id", |v| Some(v.to_owned()))?,
             headers,
         })
+    }
+
+    /// The request of [`DefaultApi::get_organization_profile`] (`GET /organization`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct GetOrganizationProfileRequest {
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The responses of [`DefaultApi::get_organization_profile`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum GetOrganizationProfileResponse {
+        /// `200`: Success
+        Status200(models::TypedOrganizationResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for GetOrganizationProfileResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                GetOrganizationProfileResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_get_organization_profile<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let request = match decode_get_organization_profile(headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        match api.get_organization_profile(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_get_organization_profile(
+        headers: http::HeaderMap,
+    ) -> Result<GetOrganizationProfileRequest, super::RequestError> {
+        Ok(GetOrganizationProfileRequest { headers })
     }
 
     /// The request of [`DefaultApi::get_thread_method`] (`GET /chatkit/threads/{thread_id}`).
@@ -22856,6 +26214,251 @@ pub mod default_api {
         })
     }
 
+    /// The request of [`DefaultApi::listhealthalertrules`] (`GET /organization/health/alert_rules`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct ListhealthalertrulesRequest {
+        /// `type`, a query parameter
+        pub r#type: Option<models::RuleType>,
+        /// `enabled`, a query parameter
+        pub enabled: Option<bool>,
+        /// `limit`, a query parameter
+        pub limit: Option<i64>,
+        /// `page`, a query parameter
+        pub page: Option<String>,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "administration")]
+    impl crate::models::validation::Validate for ListhealthalertrulesRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            if let Some(value0) = &self.limit {
+                crate::models::validation::minimum(
+                    *value0,
+                    1,
+                    &path.field("query").field("limit"),
+                    errors,
+                );
+                crate::models::validation::maximum(
+                    *value0,
+                    100,
+                    &path.field("query").field("limit"),
+                    errors,
+                );
+            }
+            if let Some(value0) = &self.page {
+                crate::models::validation::length(
+                    value0,
+                    None,
+                    Some(8192),
+                    &path.field("query").field("page"),
+                    errors,
+                );
+            }
+        }
+    }
+
+    /// The responses of [`DefaultApi::listhealthalertrules`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum ListhealthalertrulesResponse {
+        /// `200`: Success
+        Status200(models::HealthAlertRulePageResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for ListhealthalertrulesResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                ListhealthalertrulesResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_listhealthalertrules<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        axum::extract::RawQuery(query): axum::extract::RawQuery,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let query = super::query_pairs(query.as_deref());
+        let request = match decode_listhealthalertrules(&query, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.listhealthalertrules(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_listhealthalertrules(
+        query: &[(String, String)],
+        headers: http::HeaderMap,
+    ) -> Result<ListhealthalertrulesRequest, super::RequestError> {
+        Ok(ListhealthalertrulesRequest {
+            r#type: super::query_value(query, "type", |v| {
+                serde_json::from_value::<models::RuleType>(serde_json::Value::String(v.to_owned()))
+                    .ok()
+            })?,
+            enabled: super::query_value(query, "enabled", |v| v.parse::<bool>().ok())?,
+            limit: super::query_value(query, "limit", |v| v.parse::<i64>().ok())?,
+            page: super::query_value(query, "page", |v| Some(v.to_owned()))?,
+            headers,
+        })
+    }
+
+    /// The request of [`DefaultApi::listprojecthealthalertrules`] (`GET /organization/projects/{project_id}/health/alert_rules`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct ListprojecthealthalertrulesRequest {
+        /// `project_id`, a path parameter
+        pub project_id: String,
+        /// `type`, a query parameter
+        pub r#type: Option<models::RuleType>,
+        /// `enabled`, a query parameter
+        pub enabled: Option<bool>,
+        /// `limit`, a query parameter
+        pub limit: Option<i64>,
+        /// `page`, a query parameter
+        pub page: Option<String>,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "administration")]
+    impl crate::models::validation::Validate for ListprojecthealthalertrulesRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::length(
+                &self.project_id,
+                Some(1),
+                Some(128),
+                &path.field("path").field("project_id"),
+                errors,
+            );
+            if let Some(value0) = &self.limit {
+                crate::models::validation::minimum(
+                    *value0,
+                    1,
+                    &path.field("query").field("limit"),
+                    errors,
+                );
+                crate::models::validation::maximum(
+                    *value0,
+                    100,
+                    &path.field("query").field("limit"),
+                    errors,
+                );
+            }
+            if let Some(value0) = &self.page {
+                crate::models::validation::length(
+                    value0,
+                    None,
+                    Some(8192),
+                    &path.field("query").field("page"),
+                    errors,
+                );
+            }
+        }
+    }
+
+    /// The responses of [`DefaultApi::listprojecthealthalertrules`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum ListprojecthealthalertrulesResponse {
+        /// `200`: Success
+        Status200(models::HealthAlertRulePageResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for ListprojecthealthalertrulesResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                ListprojecthealthalertrulesResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_listprojecthealthalertrules<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        axum::extract::RawQuery(query): axum::extract::RawQuery,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let query = super::query_pairs(query.as_deref());
+        let request = match decode_listprojecthealthalertrules(&path, &query, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.listprojecthealthalertrules(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_listprojecthealthalertrules(
+        path: &std::collections::HashMap<String, String>,
+        query: &[(String, String)],
+        headers: http::HeaderMap,
+    ) -> Result<ListprojecthealthalertrulesRequest, super::RequestError> {
+        Ok(ListprojecthealthalertrulesRequest {
+            project_id: super::path_value(path, "p0", "project_id", |v| Some(v.to_owned()))?,
+            r#type: super::query_value(query, "type", |v| {
+                serde_json::from_value::<models::RuleType>(serde_json::Value::String(v.to_owned()))
+                    .ok()
+            })?,
+            enabled: super::query_value(query, "enabled", |v| v.parse::<bool>().ok())?,
+            limit: super::query_value(query, "limit", |v| v.parse::<i64>().ok())?,
+            page: super::query_value(query, "page", |v| Some(v.to_owned()))?,
+            headers,
+        })
+    }
+
     /// The request of [`DefaultApi::listtheexternalkeyconfigsregisteredontheuser_quote_sorganization`] (`GET /organization/external_keys`).
     #[cfg(feature = "administration")]
     #[derive(Clone, Debug)]
@@ -23664,6 +27267,172 @@ pub mod default_api {
         })
     }
 
+    /// The request of [`DefaultApi::retrieveahealthalert`] (`GET /organization/health/alerts/{alert_id}`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct RetrieveahealthalertRequest {
+        /// `alert_id`, a path parameter: The notification ID from the webhook's data.id.
+        pub alert_id: String,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The responses of [`DefaultApi::retrieveahealthalert`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum RetrieveahealthalertResponse {
+        /// `200`: Success
+        Status200(models::HealthAlertResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for RetrieveahealthalertResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                RetrieveahealthalertResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_retrieveahealthalert<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let request = match decode_retrieveahealthalert(&path, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        match api.retrieveahealthalert(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_retrieveahealthalert(
+        path: &std::collections::HashMap<String, String>,
+        headers: http::HeaderMap,
+    ) -> Result<RetrieveahealthalertRequest, super::RequestError> {
+        Ok(RetrieveahealthalertRequest {
+            alert_id: super::path_value(path, "p0", "alert_id", |v| Some(v.to_owned()))?,
+            headers,
+        })
+    }
+
+    /// The request of [`DefaultApi::retrieveahealthalertrule`] (`GET /organization/health/alert_rules/{alert_rule_id}`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct RetrieveahealthalertruleRequest {
+        /// `alert_rule_id`, a path parameter
+        pub alert_rule_id: String,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "administration")]
+    impl crate::models::validation::Validate for RetrieveahealthalertruleRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            super::pattern(
+                &self.alert_rule_id,
+                &super::PATTERN_0,
+                r"^alertrule_[0-9a-f]{32}$",
+                &path.field("path").field("alert_rule_id"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`DefaultApi::retrieveahealthalertrule`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum RetrieveahealthalertruleResponse {
+        /// `200`: Success
+        Status200(models::HealthAlertRuleResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for RetrieveahealthalertruleResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                RetrieveahealthalertruleResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_retrieveahealthalertrule<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let request = match decode_retrieveahealthalertrule(&path, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.retrieveahealthalertrule(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_retrieveahealthalertrule(
+        path: &std::collections::HashMap<String, String>,
+        headers: http::HeaderMap,
+    ) -> Result<RetrieveahealthalertruleRequest, super::RequestError> {
+        Ok(RetrieveahealthalertruleRequest {
+            alert_rule_id: super::path_value(path, "p0", "alert_rule_id", |v| Some(v.to_owned()))?,
+            headers,
+        })
+    }
+
     /// The request of [`DefaultApi::retrieveanexternalkeyregistration`] (`GET /organization/external_keys/{external_key_id}`).
     #[cfg(feature = "administration")]
     #[derive(Clone, Debug)]
@@ -23736,6 +27505,311 @@ pub mod default_api {
             })?,
             headers,
         })
+    }
+
+    /// The request of [`DefaultApi::retrieveaprojecthealthalert`] (`GET /organization/projects/{project_id}/health/alerts/{alert_id}`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct RetrieveaprojecthealthalertRequest {
+        /// `alert_id`, a path parameter: The notification ID from the webhook's data.id.
+        pub alert_id: String,
+        /// `project_id`, a path parameter
+        pub project_id: String,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "administration")]
+    impl crate::models::validation::Validate for RetrieveaprojecthealthalertRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::length(
+                &self.project_id,
+                Some(1),
+                Some(128),
+                &path.field("path").field("project_id"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`DefaultApi::retrieveaprojecthealthalert`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum RetrieveaprojecthealthalertResponse {
+        /// `200`: Success
+        Status200(models::HealthAlertResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for RetrieveaprojecthealthalertResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                RetrieveaprojecthealthalertResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_retrieveaprojecthealthalert<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let request = match decode_retrieveaprojecthealthalert(&path, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.retrieveaprojecthealthalert(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_retrieveaprojecthealthalert(
+        path: &std::collections::HashMap<String, String>,
+        headers: http::HeaderMap,
+    ) -> Result<RetrieveaprojecthealthalertRequest, super::RequestError> {
+        Ok(RetrieveaprojecthealthalertRequest {
+            alert_id: super::path_value(path, "p1", "alert_id", |v| Some(v.to_owned()))?,
+            project_id: super::path_value(path, "p0", "project_id", |v| Some(v.to_owned()))?,
+            headers,
+        })
+    }
+
+    /// The request of [`DefaultApi::retrieveaprojecthealthalertrule`] (`GET /organization/projects/{project_id}/health/alert_rules/{alert_rule_id}`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct RetrieveaprojecthealthalertruleRequest {
+        /// `alert_rule_id`, a path parameter
+        pub alert_rule_id: String,
+        /// `project_id`, a path parameter
+        pub project_id: String,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "administration")]
+    impl crate::models::validation::Validate for RetrieveaprojecthealthalertruleRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            super::pattern(
+                &self.alert_rule_id,
+                &super::PATTERN_0,
+                r"^alertrule_[0-9a-f]{32}$",
+                &path.field("path").field("alert_rule_id"),
+                errors,
+            );
+            crate::models::validation::length(
+                &self.project_id,
+                Some(1),
+                Some(128),
+                &path.field("path").field("project_id"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`DefaultApi::retrieveaprojecthealthalertrule`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum RetrieveaprojecthealthalertruleResponse {
+        /// `200`: Success
+        Status200(models::HealthAlertRuleResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for RetrieveaprojecthealthalertruleResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                RetrieveaprojecthealthalertruleResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_retrieveaprojecthealthalertrule<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let request = match decode_retrieveaprojecthealthalertrule(&path, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.retrieveaprojecthealthalertrule(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_retrieveaprojecthealthalertrule(
+        path: &std::collections::HashMap<String, String>,
+        headers: http::HeaderMap,
+    ) -> Result<RetrieveaprojecthealthalertruleRequest, super::RequestError> {
+        Ok(RetrieveaprojecthealthalertruleRequest {
+            alert_rule_id: super::path_value(path, "p1", "alert_rule_id", |v| Some(v.to_owned()))?,
+            project_id: super::path_value(path, "p0", "project_id", |v| Some(v.to_owned()))?,
+            headers,
+        })
+    }
+
+    /// The request of [`DefaultApi::retrieveorganization_ap_ikeysettings`] (`GET /organization/api_key_settings`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct RetrieveorganizationApIkeysettingsRequest {
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The responses of [`DefaultApi::retrieveorganization_ap_ikeysettings`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum RetrieveorganizationApIkeysettingsResponse {
+        /// `200`: Success
+        Status200(models::OrganizationApiKeySettingsResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for RetrieveorganizationApIkeysettingsResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                RetrieveorganizationApIkeysettingsResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_retrieveorganization_ap_ikeysettings<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let request = match decode_retrieveorganization_ap_ikeysettings(headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        match api.retrieveorganization_ap_ikeysettings(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_retrieveorganization_ap_ikeysettings(
+        headers: http::HeaderMap,
+    ) -> Result<RetrieveorganizationApIkeysettingsRequest, super::RequestError> {
+        Ok(RetrieveorganizationApIkeysettingsRequest { headers })
+    }
+
+    /// The request of [`DefaultApi::retrieveorganizationservicetiersettings`] (`GET /organization/service_tier_settings`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct RetrieveorganizationservicetiersettingsRequest {
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The responses of [`DefaultApi::retrieveorganizationservicetiersettings`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum RetrieveorganizationservicetiersettingsResponse {
+        /// `200`: Success
+        Status200(models::OrganizationServiceTierSettingsResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for RetrieveorganizationservicetiersettingsResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                RetrieveorganizationservicetiersettingsResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_retrieveorganizationservicetiersettings<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        headers: http::HeaderMap,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let request = match decode_retrieveorganizationservicetiersettings(headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        match api.retrieveorganizationservicetiersettings(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_retrieveorganizationservicetiersettings(
+        headers: http::HeaderMap,
+    ) -> Result<RetrieveorganizationservicetiersettingsRequest, super::RequestError> {
+        Ok(RetrieveorganizationservicetiersettingsRequest { headers })
     }
 
     /// The request of [`DefaultApi::retrieveprojectservicetiersettings`] (`GET /organization/projects/{project_id}/service_tier_settings`).
@@ -23989,6 +28063,85 @@ pub mod default_api {
                 Some(v.to_owned())
             })?,
             body: super::optional_json_body(&body)?,
+            headers,
+        })
+    }
+
+    /// The request of [`DefaultApi::update_organization_profile`] (`POST /organization`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct UpdateOrganizationProfileRequest {
+        /// The request body
+        pub body: models::UpdateOrganizationProfileBody,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "administration")]
+    impl crate::models::validation::Validate for UpdateOrganizationProfileRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            crate::models::validation::Validate::validate_into(
+                &self.body,
+                &path.field("body"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`DefaultApi::update_organization_profile`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum UpdateOrganizationProfileResponse {
+        /// `200`: Success
+        Status200(models::TypedOrganizationResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for UpdateOrganizationProfileResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                UpdateOrganizationProfileResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_update_organization_profile<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        headers: http::HeaderMap,
+        body: axum::body::Bytes,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let request = match decode_update_organization_profile(body, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.update_organization_profile(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_update_organization_profile(
+        body: axum::body::Bytes,
+        headers: http::HeaderMap,
+    ) -> Result<UpdateOrganizationProfileRequest, super::RequestError> {
+        Ok(UpdateOrganizationProfileRequest {
+            body: super::json_body(&body)?,
             headers,
         })
     }
@@ -24337,6 +28490,342 @@ pub mod default_api {
                 Some(v.to_owned())
             })?,
             body: super::optional_json_body(&body)?,
+            headers,
+        })
+    }
+
+    /// The request of [`DefaultApi::updateahealthalertrule`] (`POST /organization/health/alert_rules/{alert_rule_id}`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct UpdateahealthalertruleRequest {
+        /// `alert_rule_id`, a path parameter
+        pub alert_rule_id: String,
+        /// The request body
+        pub body: Option<models::UpdateHealthAlertRuleBody>,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "administration")]
+    impl crate::models::validation::Validate for UpdateahealthalertruleRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            super::pattern(
+                &self.alert_rule_id,
+                &super::PATTERN_0,
+                r"^alertrule_[0-9a-f]{32}$",
+                &path.field("path").field("alert_rule_id"),
+                errors,
+            );
+            crate::models::validation::Validate::validate_into(
+                &self.body,
+                &path.field("body"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`DefaultApi::updateahealthalertrule`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum UpdateahealthalertruleResponse {
+        /// `200`: Success
+        Status200(models::HealthAlertRuleResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for UpdateahealthalertruleResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                UpdateahealthalertruleResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_updateahealthalertrule<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        headers: http::HeaderMap,
+        body: axum::body::Bytes,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let request = match decode_updateahealthalertrule(&path, body, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.updateahealthalertrule(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_updateahealthalertrule(
+        path: &std::collections::HashMap<String, String>,
+        body: axum::body::Bytes,
+        headers: http::HeaderMap,
+    ) -> Result<UpdateahealthalertruleRequest, super::RequestError> {
+        Ok(UpdateahealthalertruleRequest {
+            alert_rule_id: super::path_value(path, "p0", "alert_rule_id", |v| Some(v.to_owned()))?,
+            body: super::optional_json_body(&body)?,
+            headers,
+        })
+    }
+
+    /// The request of [`DefaultApi::updateaprojecthealthalertrule`] (`POST /organization/projects/{project_id}/health/alert_rules/{alert_rule_id}`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct UpdateaprojecthealthalertruleRequest {
+        /// `alert_rule_id`, a path parameter
+        pub alert_rule_id: String,
+        /// `project_id`, a path parameter
+        pub project_id: String,
+        /// The request body
+        pub body: Option<models::UpdateHealthAlertRuleBody>,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The spec's validation keywords of the parameters, at `path.<name>` and `query.<name>`, and of the body, at
+    /// `body`.
+    #[cfg(feature = "administration")]
+    impl crate::models::validation::Validate for UpdateaprojecthealthalertruleRequest {
+        fn validate_into(
+            &self,
+            path: &crate::models::validation::Path<'_>,
+            errors: &mut Vec<crate::models::validation::ValidationError>,
+        ) {
+            super::pattern(
+                &self.alert_rule_id,
+                &super::PATTERN_0,
+                r"^alertrule_[0-9a-f]{32}$",
+                &path.field("path").field("alert_rule_id"),
+                errors,
+            );
+            crate::models::validation::length(
+                &self.project_id,
+                Some(1),
+                Some(128),
+                &path.field("path").field("project_id"),
+                errors,
+            );
+            crate::models::validation::Validate::validate_into(
+                &self.body,
+                &path.field("body"),
+                errors,
+            );
+        }
+    }
+
+    /// The responses of [`DefaultApi::updateaprojecthealthalertrule`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum UpdateaprojecthealthalertruleResponse {
+        /// `200`: Success
+        Status200(models::HealthAlertRuleResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for UpdateaprojecthealthalertruleResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                UpdateaprojecthealthalertruleResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_updateaprojecthealthalertrule<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        path: Result<
+            axum::extract::Path<std::collections::HashMap<String, String>>,
+            axum::extract::rejection::PathRejection,
+        >,
+        headers: http::HeaderMap,
+        body: axum::body::Bytes,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let path = match path {
+            Ok(axum::extract::Path(path)) => path,
+            Err(rejection) => {
+                return api.invalid_request(super::RequestError::new(
+                    "path",
+                    None,
+                    rejection.body_text(),
+                ))
+            }
+        };
+        let request = match decode_updateaprojecthealthalertrule(&path, body, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        if let Err(errors) = crate::models::validation::Validate::validate(&request) {
+            return api.invalid_request(super::RequestError::invalid(errors));
+        }
+        match api.updateaprojecthealthalertrule(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_updateaprojecthealthalertrule(
+        path: &std::collections::HashMap<String, String>,
+        body: axum::body::Bytes,
+        headers: http::HeaderMap,
+    ) -> Result<UpdateaprojecthealthalertruleRequest, super::RequestError> {
+        Ok(UpdateaprojecthealthalertruleRequest {
+            alert_rule_id: super::path_value(path, "p1", "alert_rule_id", |v| Some(v.to_owned()))?,
+            project_id: super::path_value(path, "p0", "project_id", |v| Some(v.to_owned()))?,
+            body: super::optional_json_body(&body)?,
+            headers,
+        })
+    }
+
+    /// The request of [`DefaultApi::updateorganization_ap_ikeysettings`] (`POST /organization/api_key_settings`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct UpdateorganizationApIkeysettingsRequest {
+        /// The request body
+        pub body: models::UpdateOrganizationApiKeySettingsBody,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The responses of [`DefaultApi::updateorganization_ap_ikeysettings`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum UpdateorganizationApIkeysettingsResponse {
+        /// `200`: Success
+        Status200(models::OrganizationApiKeySettingsResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for UpdateorganizationApIkeysettingsResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                UpdateorganizationApIkeysettingsResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_updateorganization_ap_ikeysettings<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        headers: http::HeaderMap,
+        body: axum::body::Bytes,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let request = match decode_updateorganization_ap_ikeysettings(body, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        match api.updateorganization_ap_ikeysettings(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_updateorganization_ap_ikeysettings(
+        body: axum::body::Bytes,
+        headers: http::HeaderMap,
+    ) -> Result<UpdateorganizationApIkeysettingsRequest, super::RequestError> {
+        Ok(UpdateorganizationApIkeysettingsRequest {
+            body: super::json_body(&body)?,
+            headers,
+        })
+    }
+
+    /// The request of [`DefaultApi::updateorganizationservicetiersettings`] (`POST /organization/service_tier_settings`).
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub struct UpdateorganizationservicetiersettingsRequest {
+        /// The request body
+        pub body: models::UpdateOrganizationServiceTierSettingsBody,
+        /// The request's headers, with its header and cookie parameters and credentials.
+        pub headers: http::HeaderMap,
+    }
+
+    /// The responses of [`DefaultApi::updateorganizationservicetiersettings`], one per status the spec declares.
+    #[cfg(feature = "administration")]
+    #[derive(Clone, Debug)]
+    pub enum UpdateorganizationservicetiersettingsResponse {
+        /// `200`: Success
+        Status200(models::OrganizationServiceTierSettingsResource),
+    }
+
+    #[cfg(feature = "administration")]
+    impl axum::response::IntoResponse for UpdateorganizationservicetiersettingsResponse {
+        fn into_response(self) -> axum::response::Response {
+            match self {
+                UpdateorganizationservicetiersettingsResponse::Status200(body) => {
+                    super::json_response(super::status(200), http::HeaderMap::new(), &body)
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    pub(super) async fn handle_updateorganizationservicetiersettings<I>(
+        axum::extract::State(api): axum::extract::State<std::sync::Arc<I>>,
+        headers: http::HeaderMap,
+        body: axum::body::Bytes,
+    ) -> axum::response::Response
+    where
+        I: DefaultApi + super::ErrorHandler + 'static,
+    {
+        let request = match decode_updateorganizationservicetiersettings(body, headers) {
+            Ok(request) => request,
+            Err(error) => return api.invalid_request(error),
+        };
+        match api.updateorganizationservicetiersettings(request).await {
+            Ok(response) => axum::response::IntoResponse::into_response(response),
+            Err(error) => api.server_error(error),
+        }
+    }
+
+    #[cfg(feature = "administration")]
+    fn decode_updateorganizationservicetiersettings(
+        body: axum::body::Bytes,
+        headers: http::HeaderMap,
+    ) -> Result<UpdateorganizationservicetiersettingsRequest, super::RequestError> {
+        Ok(UpdateorganizationservicetiersettingsRequest {
+            body: super::json_body(&body)?,
             headers,
         })
     }
@@ -31829,7 +36318,7 @@ pub mod live_api {
         ) {
             super::pattern(
                 &self.session_id,
-                &super::PATTERN_0,
+                &super::PATTERN_1,
                 r"^live_[A-Za-z0-9_-]{1,128}$",
                 &path.field("path").field("session_id"),
                 errors,
@@ -35611,8 +40100,10 @@ pub mod projects_api {
         pub limit: Option<i64>,
         /// `after`, a query parameter: A cursor for use in pagination. `after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of the list.
         pub after: Option<String>,
-        /// `owner_project_access`, a query parameter: Filter API keys by whether the owner currently has effective access to the project. Use `active` for owners with access, `inactive` for owners without access, or `any` for all enabled project API keys. If omitted, the endpoint applies its existing membership-based visibility rules, which may exclude some enabled keys.
+        /// `owner_project_access`, a query parameter: Filter API keys by whether the owner currently has effective access to the project. Use `active` for owners with access, `inactive` for owners without access, or `any` to include retained keys whose owners have lost access. This filter is independent of the key's `status`. If omitted, the endpoint applies its existing membership-based visibility rules.
         pub owner_project_access: Option<String>,
+        /// `status`, a query parameter: Filter by the credential's status, independently of its owner's project access. Use `active` for enabled, unexpired keys, `inactive` for expired, disabled, or revoked keys, or `all` for both. If omitted, existing results and ordering are preserved, which can include expired keys.
+        pub status: Option<models::ProjectApiKeyStatusFilter>,
         /// The request's headers, with its header and cookie parameters and credentials.
         pub headers: http::HeaderMap,
     }
@@ -35623,7 +40114,7 @@ pub mod projects_api {
     pub enum ListProjectApiKeysResponse {
         /// `200`: Project API keys listed successfully.
         Status200(models::ProjectApiKeyListResponse),
-        /// `400`: The listing parameters are invalid or the project is archived.
+        /// `400`: The listing parameters are invalid, the project is archived, or `status=inactive` or `status=all` was requested when history listing is not available for the organization.
         Status400(models::ErrorResponse),
         /// `403`: The caller does not have permission to perform this operation.
         Status403(models::PermissionErrorResponse),
@@ -35702,6 +40193,12 @@ pub mod projects_api {
             after: super::query_value(query, "after", |v| Some(v.to_owned()))?,
             owner_project_access: super::query_value(query, "owner_project_access", |v| {
                 Some(v.to_owned())
+            })?,
+            status: super::query_value(query, "status", |v| {
+                serde_json::from_value::<models::ProjectApiKeyStatusFilter>(
+                    serde_json::Value::String(v.to_owned()),
+                )
+                .ok()
             })?,
             headers,
         })
@@ -36388,6 +40885,8 @@ pub mod projects_api {
         pub project_id: String,
         /// `api_key_id`, a path parameter: The ID of the API key.
         pub api_key_id: String,
+        /// `include_disabled`, a query parameter: Allow retrieval of disabled or revoked keys with retained owner and redacted metadata. Also returns active keys whose owners have lost project access; their `owner_project_access` is `inactive`. Defaults to `false`, preserving existing not-found responses. Defaults to `false`.
+        pub include_disabled: Option<bool>,
         /// The request's headers, with its header and cookie parameters and credentials.
         pub headers: http::HeaderMap,
     }
@@ -36398,11 +40897,11 @@ pub mod projects_api {
     pub enum RetrieveProjectApiKeyResponse {
         /// `200`: Project API key retrieved successfully.
         Status200(models::ProjectApiKey),
-        /// `400`: The project is archived.
+        /// `400`: The query parameters are invalid or the project is archived.
         Status400(models::ErrorResponse),
         /// `403`: The caller does not have permission to perform this operation.
         Status403(models::PermissionErrorResponse),
-        /// `404`: The project or API key was not found.
+        /// `404`: The project or API key was not found, the key is not visible with the requested options, or its owner or redacted value is no longer retained.
         Status404(models::ErrorResponse),
         /// `429`: Too many management requests. Reduce the request rate and try again later.
         Status429(models::ErrorResponse),
@@ -36438,6 +40937,7 @@ pub mod projects_api {
             axum::extract::Path<std::collections::HashMap<String, String>>,
             axum::extract::rejection::PathRejection,
         >,
+        axum::extract::RawQuery(query): axum::extract::RawQuery,
         headers: http::HeaderMap,
     ) -> axum::response::Response
     where
@@ -36453,7 +40953,8 @@ pub mod projects_api {
                 ))
             }
         };
-        let request = match decode_retrieve_project_api_key(&path, headers) {
+        let query = super::query_pairs(query.as_deref());
+        let request = match decode_retrieve_project_api_key(&path, &query, headers) {
             Ok(request) => request,
             Err(error) => return api.invalid_request(error),
         };
@@ -36466,11 +40967,15 @@ pub mod projects_api {
     #[cfg(feature = "administration")]
     fn decode_retrieve_project_api_key(
         path: &std::collections::HashMap<String, String>,
+        query: &[(String, String)],
         headers: http::HeaderMap,
     ) -> Result<RetrieveProjectApiKeyRequest, super::RequestError> {
         Ok(RetrieveProjectApiKeyRequest {
             project_id: super::path_value(path, "p0", "project_id", |v| Some(v.to_owned()))?,
             api_key_id: super::path_value(path, "p1", "api_key_id", |v| Some(v.to_owned()))?,
+            include_disabled: super::query_value(query, "include_disabled", |v| {
+                v.parse::<bool>().ok()
+            })?,
             headers,
         })
     }
@@ -44797,7 +49302,7 @@ pub mod usage_api {
         pub models: Option<Vec<String>>,
         /// `batch`, a query parameter: If `true`, return batch jobs only. If `false`, return non-batch jobs only. By default, return both.
         pub batch: Option<bool>,
-        /// `group_by`, a query parameter: Group the usage data by the specified fields. Support fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null.
+        /// `group_by`, a query parameter: Group the usage data by the specified fields. Supported fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source`, `completion_window` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Completion window is separate from `service_tier`; Batch's 24h window and legacy Flex scheduling are not included. Keep the same grouping and filters when following `next_page`.
         pub group_by: Option<Vec<String>>,
         /// `limit`, a query parameter: Specifies the number of buckets to return. - `bucket_width=1d`: default: 7, max: 31 - `bucket_width=1h`: default: 24, max: 168 - `bucket_width=1m`: default: 60, max: 1440
         pub limit: Option<i64>,
@@ -44905,7 +49410,7 @@ pub mod usage_api {
         pub api_key_ids: Option<Vec<String>>,
         /// `line_items`, a query parameter: Return only costs for these exact line item names. Each value must match the complete `line_item` value, for example `gpt-6.2-astra, input_tokens`.
         pub line_items: Option<Vec<String>>,
-        /// `group_by`, a query parameter: Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, and `api_source`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null.
+        /// `group_by`, a query parameter: Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, `api_source`, and `completion_window`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Batch's 24h window and legacy Flex scheduling are not included. Existing line item names and exact-name filters are unchanged. Keep the same grouping and filters when following `next_page`.
         pub group_by: Option<Vec<String>>,
         /// `limit`, a query parameter: A limit on the number of buckets to be returned. Limit can range between 1 and 180, and the default is 7. Defaults to `7`.
         pub limit: Option<i64>,
@@ -44920,7 +49425,7 @@ pub mod usage_api {
     #[derive(Clone, Debug)]
     pub enum UsageCostsResponse {
         /// `200`: Costs data retrieved successfully.
-        Status200(models::UsageResponse),
+        Status200(models::PublicOrganizationCostsResource),
         /// `400`: The request parameters are invalid or the requested operation cannot be performed.
         Status400(models::ErrorResponse),
         /// `403`: The caller does not have permission to perform this operation.
@@ -46840,6 +51345,8 @@ pub mod vaults_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current vault state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -46867,6 +51374,9 @@ pub mod vaults_api {
                 }
                 CreateVaultResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                CreateVaultResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 CreateVaultResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -46963,6 +51473,8 @@ pub mod vaults_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current vault state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -46990,6 +51502,9 @@ pub mod vaults_api {
                 }
                 CreateVaultCredentialResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                CreateVaultCredentialResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 CreateVaultCredentialResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -47095,6 +51610,8 @@ pub mod vaults_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current vault state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -47122,6 +51639,9 @@ pub mod vaults_api {
                 }
                 DeleteVaultResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                DeleteVaultResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 DeleteVaultResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -47233,6 +51753,8 @@ pub mod vaults_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current vault state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -47260,6 +51782,9 @@ pub mod vaults_api {
                 }
                 DeleteVaultCredentialResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                DeleteVaultCredentialResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 DeleteVaultCredentialResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -47401,6 +51926,8 @@ pub mod vaults_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current vault state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -47428,6 +51955,9 @@ pub mod vaults_api {
                 }
                 ListVaultCredentialsResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListVaultCredentialsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListVaultCredentialsResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -47578,6 +52108,8 @@ pub mod vaults_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current vault state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -47605,6 +52137,9 @@ pub mod vaults_api {
                 }
                 ListVaultsResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                ListVaultsResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 ListVaultsResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -47710,6 +52245,8 @@ pub mod vaults_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current vault state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -47737,6 +52274,9 @@ pub mod vaults_api {
                 }
                 RetrieveVaultResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                RetrieveVaultResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 RetrieveVaultResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -47848,6 +52388,8 @@ pub mod vaults_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current vault state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -47875,6 +52417,9 @@ pub mod vaults_api {
                 }
                 RetrieveVaultCredentialResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                RetrieveVaultCredentialResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 RetrieveVaultCredentialResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -47994,6 +52539,8 @@ pub mod vaults_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current vault state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -48021,6 +52568,9 @@ pub mod vaults_api {
                 }
                 RotateVaultCredentialResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                RotateVaultCredentialResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 RotateVaultCredentialResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -48134,6 +52684,8 @@ pub mod vaults_api {
         Status404(models::ErrorResponse2),
         /// `409`: The request conflicted with the current vault state.
         Status409(models::ErrorResponse2),
+        /// `429`: The request exceeded this endpoint's rate limit.
+        Status429(models::ErrorResponse2),
         /// `500`: An internal error occurred.
         Status500(models::ErrorResponse2),
         /// `503`: The service is temporarily unavailable.
@@ -48161,6 +52713,9 @@ pub mod vaults_api {
                 }
                 UpdateVaultResponse::Status409(body) => {
                     super::json_response(super::status(409), http::HeaderMap::new(), &body)
+                }
+                UpdateVaultResponse::Status429(body) => {
+                    super::json_response(super::status(429), http::HeaderMap::new(), &body)
                 }
                 UpdateVaultResponse::Status500(body) => {
                     super::json_response(super::status(500), http::HeaderMap::new(), &body)
@@ -52117,6 +56672,12 @@ pub mod webhooks {
         /// `fine_tuning_job_succeeded`: Sent when a fine-tuning job has succeeded.
         #[cfg(feature = "webhook-events-types")]
         FineTuningJobSucceeded(models::WebhookFineTuningJobSucceeded),
+        /// `health_alert_resolved`: Sent when a health alert is resolved. Retrieve the notification using `data.id` and an organization Admin API key.
+        #[cfg(feature = "webhook-events-types")]
+        HealthAlertResolved(models::WebhookHealthAlertResolved),
+        /// `health_alert_triggered`: Sent when a health alert is triggered. Retrieve the notification using `data.id` and an organization Admin API key.
+        #[cfg(feature = "webhook-events-types")]
+        HealthAlertTriggered(models::WebhookHealthAlertTriggered),
         /// `live_call_incoming`: Deprecated: use `live.transport.incoming`. Retained only for existing subscriptions. Sent when an incoming API SIP session is available for Live acceptance.
         #[cfg(feature = "webhook-events-types")]
         LiveCallIncoming(models::WebhookLiveCallIncoming),
@@ -52197,6 +56758,10 @@ pub mod webhooks {
                 Webhook::FineTuningJobFailed(_) => "fine_tuning_job_failed",
                 #[cfg(feature = "webhook-events-types")]
                 Webhook::FineTuningJobSucceeded(_) => "fine_tuning_job_succeeded",
+                #[cfg(feature = "webhook-events-types")]
+                Webhook::HealthAlertResolved(_) => "health_alert_resolved",
+                #[cfg(feature = "webhook-events-types")]
+                Webhook::HealthAlertTriggered(_) => "health_alert_triggered",
                 #[cfg(feature = "webhook-events-types")]
                 Webhook::LiveCallIncoming(_) => "live_call_incoming",
                 #[cfg(feature = "webhook-events-types")]
