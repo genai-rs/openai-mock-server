@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = create_fine_tuning_job_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateFineTuningJobRequest {
-    /// The name of the model to fine-tune. You can select one of the [supported models](https://developers.openai.com/api/docs/guides/model-optimization#fine-tuning-methods).
+    /// The base model of a historical or restricted-access fine-tuning job. Self-serve training ended on December 15, 2026. See the [fine-tuning timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
     #[serde(rename = "model")]
     pub model: String,
     /// The ID of an uploaded file that contains training data.  See [upload file](https://developers.openai.com/api/reference/resources/files/methods/create) for how to upload a file.  Your dataset must be formatted as a JSONL file. Additionally, you must upload your file with the purpose `fine-tune`.  The contents of the file should differ depending on if the model uses the [chat](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data), [completions](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data) format, or if the fine-tuning method uses the [preference](https://developers.openai.com/api/docs/guides/direct-preference-optimization) format.  See the [fine-tuning guide](https://developers.openai.com/api/docs/guides/model-optimization) for more details.
@@ -60,7 +60,7 @@ pub struct CreateFineTuningJobRequest {
     pub seed: Option<Option<i64>>,
     #[serde(rename = "method", skip_serializing_if = "Option::is_none")]
     pub method: Option<models::FineTuneMethod>,
-    /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional information about the object in a structured format, and querying for objects via API or the dashboard.  Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
+    /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional information about the object in a structured format.  Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
     #[serde(
         rename = "metadata",
         default,

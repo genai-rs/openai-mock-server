@@ -22,7 +22,7 @@ pub struct CompactResponseMethodPublicBody {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub input: Option<Option<models::CompactResponseMethodPublicBodyInput>>,
+    pub input: Option<Option<models::InputParam>>,
     /// The unique ID of the previous response to the model. Use this to create multi-turn conversations. Learn more about [conversation state](https://developers.openai.com/api/docs/guides/conversation-state). Cannot be used in conjunction with `conversation`.
     #[serde(
         rename = "previous_response_id",
@@ -39,6 +39,31 @@ pub struct CompactResponseMethodPublicBody {
         skip_serializing_if = "Option::is_none"
     )]
     pub instructions: Option<Option<String>>,
+    /// A stable identifier used for safety monitoring and abuse detection.
+    ///
+    /// Validation: `maxLength: 128`.
+    #[serde(
+        rename = "safety_identifier",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub safety_identifier: Option<Option<String>>,
+    /// A list of tools that the model may call while generating the response.
+    #[serde(
+        rename = "tools",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub tools: Option<Option<Vec<models::Tool>>>,
+    #[serde(
+        rename = "reasoning",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reasoning: Option<Option<models::Reasoning>>,
     #[serde(rename = "image", skip_serializing_if = "Option::is_none")]
     pub image: Option<models::ImageOptionsParam>,
     /// A key to use when reading from or writing to the prompt cache.
@@ -81,6 +106,9 @@ impl CompactResponseMethodPublicBody {
             input: None,
             previous_response_id: None,
             instructions: None,
+            safety_identifier: None,
+            tools: None,
+            reasoning: None,
             image: None,
             prompt_cache_key: None,
             prompt_cache_retention: None,
@@ -109,6 +137,20 @@ impl crate::models::validation::Validate for CompactResponseMethodPublicBody {
         crate::models::validation::Validate::validate_into(
             &self.input,
             &path.field("input"),
+            errors,
+        );
+        if let Some(Some(value0)) = &self.safety_identifier {
+            crate::models::validation::length(
+                value0,
+                None,
+                Some(128),
+                &path.field("safety_identifier"),
+                errors,
+            );
+        }
+        crate::models::validation::Validate::validate_into(
+            &self.tools,
+            &path.field("tools"),
             errors,
         );
         if let Some(Some(value0)) = &self.prompt_cache_key {

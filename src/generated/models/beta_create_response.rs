@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = beta_create_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BetaCreateResponse {
-    /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional information about the object in a structured format, and querying for objects via API or the dashboard.  Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
+    /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional information about the object in a structured format.  Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
     #[serde(
         rename = "metadata",
         default,
@@ -122,8 +122,17 @@ pub struct BetaCreateResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub prompt: Option<Option<models::BetaPrompt>>,
+    #[serde(rename = "background_options", skip_serializing_if = "Option::is_none")]
+    pub background_options: Option<models::BetaBackgroundOptionsParam>,
     #[serde(rename = "access_programs", skip_serializing_if = "Option::is_none")]
     pub access_programs: Option<models::BetaAccessProgramsParam>,
+    #[serde(
+        rename = "storage_routing",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub storage_routing: Option<Option<models::BetastorageRouting>>,
     #[serde(rename = "image", skip_serializing_if = "Option::is_none")]
     pub image: Option<models::BetaImageOptionsParam>,
     #[serde(
@@ -153,8 +162,6 @@ pub struct BetaCreateResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub reasoning: Option<Option<models::BetaReasoning>>,
-    #[serde(rename = "input", skip_serializing_if = "Option::is_none")]
-    pub input: Option<models::BetaInputParam>,
     /// Specify additional output data to include in the model response. Currently supported values are: - `web_search_call.action.sources`: Include the sources of the web search tool call. - `code_interpreter_call.outputs`: Includes the outputs of python code execution in code interpreter tool call items. - `computer_call_output.output.image_url`: Include image urls from the computer call output. - `file_search_call.results`: Include the search results of the file search tool call. - `message.input_image.image_url`: Include image urls from the input message. - `message.output_text.logprobs`: Include logprobs with assistant messages. - `reasoning.encrypted_content`: Includes an encrypted version of reasoning tokens in reasoning item outputs. This enables reasoning items to be used in multi-turn conversations when using the Responses API statelessly (like when the `store` parameter is set to `false`, or when an organization is enrolled in the zero data retention program).
     #[serde(
         rename = "include",
@@ -194,8 +201,6 @@ pub struct BetaCreateResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub moderation: Option<Option<models::BetaModerationParam>>,
-    #[serde(rename = "background_options", skip_serializing_if = "Option::is_none")]
-    pub background_options: Option<models::BetaBackgroundOptionsParam>,
     /// If set to true, the model response data will be streamed to the client as it is generated using [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format). See the [Streaming section below](https://developers.openai.com/api/reference/resources/responses/streaming-events) for more information.
     #[serde(
         rename = "stream",
@@ -245,6 +250,8 @@ pub struct BetaCreateResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub multi_agent: Option<Option<models::BetaMultiAgentParam>>,
+    #[serde(rename = "input", skip_serializing_if = "Option::is_none")]
+    pub input: Option<models::BetaInputParam>,
 }
 
 impl BetaCreateResponse {
@@ -266,25 +273,26 @@ impl BetaCreateResponse {
             tools: None,
             tool_choice: None,
             prompt: None,
+            background_options: None,
             access_programs: None,
+            storage_routing: None,
             image: None,
             prompt_cache_options: None,
             service_tier: None,
             truncation: None,
             reasoning: None,
-            input: None,
             include: None,
             parallel_tool_calls: None,
             store: None,
             instructions: None,
             moderation: None,
-            background_options: None,
             stream: None,
             stream_options: None,
             conversation: None,
             context_management: None,
             max_output_tokens: None,
             multi_agent: None,
+            input: None,
         }
     }
 }
@@ -330,8 +338,8 @@ impl crate::models::validation::Validate for BetaCreateResponse {
             errors,
         );
         crate::models::validation::Validate::validate_into(
-            &self.input,
-            &path.field("input"),
+            &self.storage_routing,
+            &path.field("storage_routing"),
             errors,
         );
         if let Some(Some(value0)) = &self.context_management {
@@ -359,6 +367,11 @@ impl crate::models::validation::Validate for BetaCreateResponse {
         crate::models::validation::Validate::validate_into(
             &self.multi_agent,
             &path.field("multi_agent"),
+            errors,
+        );
+        crate::models::validation::Validate::validate_into(
+            &self.input,
+            &path.field("input"),
             errors,
         );
     }
