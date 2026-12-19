@@ -12,6 +12,10 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum ProjectEventTypeEnum {
+    #[serde(rename = "health.alert.triggered")]
+    HealthAlertTriggered,
+    #[serde(rename = "health.alert.resolved")]
+    HealthAlertResolved,
     #[serde(rename = "batch.completed")]
     BatchCompleted,
     #[serde(rename = "batch.failed")]
@@ -54,10 +58,14 @@ pub enum ProjectEventTypeEnum {
     AgentEnvironmentSuspended,
     #[serde(rename = "agent.environment.expired")]
     AgentEnvironmentExpired,
+    #[serde(rename = "agent.fleet.finished")]
+    AgentFleetFinished,
     #[serde(rename = "agent.session.created")]
     AgentSessionCreated,
     #[serde(rename = "agent.session.action_required")]
     AgentSessionActionRequired,
+    #[serde(rename = "agent.session.async_action_requested")]
+    AgentSessionAsyncActionRequested,
     #[serde(rename = "agent.session.in_progress")]
     AgentSessionInProgress,
     #[serde(rename = "agent.session.idle")]
@@ -71,6 +79,8 @@ pub enum ProjectEventTypeEnum {
 impl std::fmt::Display for ProjectEventTypeEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         match self {
+            Self::HealthAlertTriggered => write!(f, "health.alert.triggered"),
+            Self::HealthAlertResolved => write!(f, "health.alert.resolved"),
             Self::BatchCompleted => write!(f, "batch.completed"),
             Self::BatchFailed => write!(f, "batch.failed"),
             Self::BatchExpired => write!(f, "batch.expired"),
@@ -92,8 +102,12 @@ impl std::fmt::Display for ProjectEventTypeEnum {
             Self::AgentEnvironmentFailed => write!(f, "agent.environment.failed"),
             Self::AgentEnvironmentSuspended => write!(f, "agent.environment.suspended"),
             Self::AgentEnvironmentExpired => write!(f, "agent.environment.expired"),
+            Self::AgentFleetFinished => write!(f, "agent.fleet.finished"),
             Self::AgentSessionCreated => write!(f, "agent.session.created"),
             Self::AgentSessionActionRequired => write!(f, "agent.session.action_required"),
+            Self::AgentSessionAsyncActionRequested => {
+                write!(f, "agent.session.async_action_requested")
+            }
             Self::AgentSessionInProgress => write!(f, "agent.session.in_progress"),
             Self::AgentSessionIdle => write!(f, "agent.session.idle"),
             Self::AgentSessionFailed => write!(f, "agent.session.failed"),
@@ -116,6 +130,8 @@ impl ::std::str::FromStr for ProjectEventTypeEnum {
 
     fn from_str(value: &str) -> ::std::result::Result<Self, crate::models::ParseEnumError> {
         match value {
+            "health.alert.triggered" => Ok(Self::HealthAlertTriggered),
+            "health.alert.resolved" => Ok(Self::HealthAlertResolved),
             "batch.completed" => Ok(Self::BatchCompleted),
             "batch.failed" => Ok(Self::BatchFailed),
             "batch.expired" => Ok(Self::BatchExpired),
@@ -137,8 +153,10 @@ impl ::std::str::FromStr for ProjectEventTypeEnum {
             "agent.environment.failed" => Ok(Self::AgentEnvironmentFailed),
             "agent.environment.suspended" => Ok(Self::AgentEnvironmentSuspended),
             "agent.environment.expired" => Ok(Self::AgentEnvironmentExpired),
+            "agent.fleet.finished" => Ok(Self::AgentFleetFinished),
             "agent.session.created" => Ok(Self::AgentSessionCreated),
             "agent.session.action_required" => Ok(Self::AgentSessionActionRequired),
+            "agent.session.async_action_requested" => Ok(Self::AgentSessionAsyncActionRequested),
             "agent.session.in_progress" => Ok(Self::AgentSessionInProgress),
             "agent.session.idle" => Ok(Self::AgentSessionIdle),
             "agent.session.failed" => Ok(Self::AgentSessionFailed),

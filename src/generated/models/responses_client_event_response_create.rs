@@ -11,11 +11,11 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ResponsesClientEventResponseCreate : Client event for creating a response over a persistent WebSocket connection. This payload uses the same top-level fields as `POST /v1/responses`, plus WebSocket-only envelope metadata.  Notes: - `stream` is implicit over WebSocket and should not be sent. - `background` is not supported over WebSocket. - `stream_id` is WebSocket-only and is not part of `POST /v1/responses`.
+/// ResponsesClientEventResponseCreate : Client event for creating a response over a persistent WebSocket connection. This payload uses the same top-level fields as `POST /v1/responses`, plus WebSocket-only envelope metadata and content buffer references in user messages. A referenced buffer must belong to this connection and lane. The server consumes it once when accepting the request; no separate commit event is needed. Do not automatically resend a request after an error or connection loss when acceptance is uncertain.  Notes: - `stream` is implicit over WebSocket and should not be sent. - `background` is not supported over WebSocket. - `stream_id` is WebSocket-only and is not part of `POST /v1/responses`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = responses_client_event_response_create_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ResponsesClientEventResponseCreate {
-    /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional information about the object in a structured format, and querying for objects via API or the dashboard.  Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
+    /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional information about the object in a structured format.  Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
     #[serde(
         rename = "metadata",
         default,
@@ -123,8 +123,17 @@ pub struct ResponsesClientEventResponseCreate {
         skip_serializing_if = "Option::is_none"
     )]
     pub prompt: Option<Option<models::Prompt>>,
+    #[serde(rename = "background_options", skip_serializing_if = "Option::is_none")]
+    pub background_options: Option<models::BackgroundOptionsParam>,
     #[serde(rename = "access_programs", skip_serializing_if = "Option::is_none")]
     pub access_programs: Option<models::AccessProgramsParam>,
+    #[serde(
+        rename = "storage_routing",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub storage_routing: Option<Option<models::StorageRouting>>,
     #[serde(rename = "image", skip_serializing_if = "Option::is_none")]
     pub image: Option<models::ImageOptionsParam>,
     #[serde(
@@ -154,8 +163,6 @@ pub struct ResponsesClientEventResponseCreate {
         skip_serializing_if = "Option::is_none"
     )]
     pub reasoning: Option<Option<models::Reasoning>>,
-    #[serde(rename = "input", skip_serializing_if = "Option::is_none")]
-    pub input: Option<models::InputParam>,
     /// Specify additional output data to include in the model response. Currently supported values are: - `web_search_call.action.sources`: Include the sources of the web search tool call. - `code_interpreter_call.outputs`: Includes the outputs of python code execution in code interpreter tool call items. - `computer_call_output.output.image_url`: Include image urls from the computer call output. - `file_search_call.results`: Include the search results of the file search tool call. - `message.input_image.image_url`: Include image urls from the input message. - `message.output_text.logprobs`: Include logprobs with assistant messages. - `reasoning.encrypted_content`: Includes an encrypted version of reasoning tokens in reasoning item outputs. This enables reasoning items to be used in multi-turn conversations when using the Responses API statelessly (like when the `store` parameter is set to `false`, or when an organization is enrolled in the zero data retention program).
     #[serde(
         rename = "include",
@@ -195,8 +202,6 @@ pub struct ResponsesClientEventResponseCreate {
         skip_serializing_if = "Option::is_none"
     )]
     pub moderation: Option<Option<models::ModerationParam>>,
-    #[serde(rename = "background_options", skip_serializing_if = "Option::is_none")]
-    pub background_options: Option<models::BackgroundOptionsParam>,
     /// If set to true, the model response data will be streamed to the client as it is generated using [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format). See the [Streaming section below](https://developers.openai.com/api/reference/resources/responses/streaming-events) for more information.
     #[serde(
         rename = "stream",
@@ -250,10 +255,12 @@ pub struct ResponsesClientEventResponseCreate {
     /// Validation: `minLength: 1`, `maxLength: 256`, `pattern: ^[A-Za-z0-9_.-]+$`.
     #[serde(rename = "stream_id", skip_serializing_if = "Option::is_none")]
     pub stream_id: Option<String>,
+    #[serde(rename = "input", skip_serializing_if = "Option::is_none")]
+    pub input: Option<models::ResponsesWebSocketInput>,
 }
 
 impl ResponsesClientEventResponseCreate {
-    /// Client event for creating a response over a persistent WebSocket connection. This payload uses the same top-level fields as `POST /v1/responses`, plus WebSocket-only envelope metadata.  Notes: - `stream` is implicit over WebSocket and should not be sent. - `background` is not supported over WebSocket. - `stream_id` is WebSocket-only and is not part of `POST /v1/responses`.
+    /// Client event for creating a response over a persistent WebSocket connection. This payload uses the same top-level fields as `POST /v1/responses`, plus WebSocket-only envelope metadata and content buffer references in user messages. A referenced buffer must belong to this connection and lane. The server consumes it once when accepting the request; no separate commit event is needed. Do not automatically resend a request after an error or connection loss when acceptance is uncertain.  Notes: - `stream` is implicit over WebSocket and should not be sent. - `background` is not supported over WebSocket. - `stream_id` is WebSocket-only and is not part of `POST /v1/responses`.
     pub fn new(r#type: Type) -> ResponsesClientEventResponseCreate {
         ResponsesClientEventResponseCreate {
             metadata: None,
@@ -272,19 +279,19 @@ impl ResponsesClientEventResponseCreate {
             tools: None,
             tool_choice: None,
             prompt: None,
+            background_options: None,
             access_programs: None,
+            storage_routing: None,
             image: None,
             prompt_cache_options: None,
             service_tier: None,
             truncation: None,
             reasoning: None,
-            input: None,
             include: None,
             parallel_tool_calls: None,
             store: None,
             instructions: None,
             moderation: None,
-            background_options: None,
             stream: None,
             stream_options: None,
             conversation: None,
@@ -293,6 +300,7 @@ impl ResponsesClientEventResponseCreate {
             r#type,
             generate: None,
             stream_id: None,
+            input: None,
         }
     }
 }
@@ -342,8 +350,8 @@ impl crate::models::validation::Validate for ResponsesClientEventResponseCreate 
             errors,
         );
         crate::models::validation::Validate::validate_into(
-            &self.input,
-            &path.field("input"),
+            &self.storage_routing,
+            &path.field("storage_routing"),
             errors,
         );
         if let Some(Some(value0)) = &self.context_management {
@@ -384,6 +392,11 @@ impl crate::models::validation::Validate for ResponsesClientEventResponseCreate 
                 errors,
             );
         }
+        crate::models::validation::Validate::validate_into(
+            &self.input,
+            &path.field("input"),
+            errors,
+        );
     }
 }
 
