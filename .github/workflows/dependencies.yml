@@ -19,6 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       RUN: ${{ needs.gate.outputs.heavy != 'false' }}
+      # Every API group in one build: fewer parallel rustc jobs and extra swap keep it within the runner's memory
+      # (the runner was killed with exit 143 at the peak).
+      CARGO_BUILD_JOBS: 2
     steps:
       - name: Skip (${{ needs.gate.outputs.mode }})
         if: env.RUN != 'true'
@@ -29,6 +32,18 @@ jobs:
       - name: Checkout repository
         if: env.RUN == 'true'
         uses: actions/checkout@v7
+
+      - name: Add swap
+        if: env.RUN == 'true'
+        # The generated client grows with the spec; extra swap keeps a peak from killing the runner.
+        run: |
+          sudo swapoff -a || true
+          sudo rm -f /swapfile
+          sudo fallocate -l 12G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
 
       - name: Install Rust nightly
         if: env.RUN == 'true'
