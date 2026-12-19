@@ -15,6 +15,9 @@
     "/fine_tuning/jobs?metadata",
     "/organization/audit_logs?effective_at"
   ],
+  "schemaRenames": [
+    "model=ImageModel"
+  ],
   "stringIdSchemas": [
     "ModelIds=Model identifier as string",
     "ModelIdsShared=Model identifier as string",
