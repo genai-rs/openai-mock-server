@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.6](https://github.com/genai-rs/openai-mock-server/compare/v0.2.5...v0.2.6) - 2026-12-19
+
+### Added
+
+- regenerate from OpenAI's specification at a87fd4c77133a1d3142804403c8c277d9bfe85e4
+
 ## [0.2.5](https://github.com/genai-rs/openai-mock-server/compare/v0.2.4...v0.2.5) - 2026-11-20
 
 ### Added
